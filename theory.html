@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory – Shift-and-Add Multiplier Virtual Lab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main" class="narrow">
+  <h1>Theory</h1>
+
+  <h2>1. Multiplying on paper</h2>
+  <p>In binary, long multiplication is simple: each multiplier bit is either 0 (write 0) or 1 (write a copy of the multiplicand), and each row is shifted one place to the left before everything is added.</p>
+  <table class="plain">
+    <tr><td></td><td class="mono">1 1 0 1</td><td>M = 13</td></tr>
+    <tr><td>×</td><td class="mono">1 0 1 1</td><td>Q = 11</td></tr>
+    <tr><td></td><td class="mono">1 1 0 1</td><td>bit 0 = 1 → M</td></tr>
+    <tr><td></td><td class="mono">1 1 0 1 ·</td><td>bit 1 = 1 → M &lt;&lt; 1</td></tr>
+    <tr><td></td><td class="mono">0 0 0 0 · ·</td><td>bit 2 = 0 → 0</td></tr>
+    <tr><td>+</td><td class="mono">1 1 0 1 · · ·</td><td>bit 3 = 1 → M &lt;&lt; 3</td></tr>
+    <tr><td>=</td><td class="mono">1 0 0 0 1 1 1 1</td><td>143</td></tr>
+  </table>
+  <p>Hardware avoids a wide adder by doing the same job <em>sequentially</em>: instead of shifting M left, it shifts the running total right. The multiplier needs only an n-bit adder and a shift register.</p>
+
+  <h2>2. The registers</h2>
+  <table class="plain">
+    <tr><th>Register</th><th>Size</th><th>Role</th></tr>
+    <tr><td><b>M</b></td><td>n bits</td><td>Multiplicand. Never changes.</td></tr>
+    <tr><td><b>Q</b></td><td>n bits</td><td>Multiplier. Shifts right each cycle, so Q₀ always holds the bit being used; the low half of the product fills in from the left.</td></tr>
+    <tr><td><b>A</b></td><td>n bits</td><td>Accumulator (partial product). Starts at 0; ends holding the high half of the product.</td></tr>
+    <tr><td><b>C</b></td><td>1 bit</td><td>Carry flip-flop. Keeps the carry-out when A + M overflows n bits.</td></tr>
+    <tr><td><b>SC</b></td><td>⌈log₂(n+1)⌉ bits</td><td>Down counter. Starts at n, decremented every cycle; the machine stops at 0.</td></tr>
+  </table>
+  <p>The product is the 2n-bit string <b>A,Q</b> placed side by side.</p>
+
+  <h2>3. The algorithm</h2>
+  <pre class="algo">A ← 0;  C ← 0;  SC ← n
+repeat
+    if Q₀ = 1 then  C,A ← A + M       (add)
+    else            no operation       (skip)
+    shift right the combined register C,A,Q by one bit
+         (C → A[n-1],  A[0] → Q[n-1],  0 → C)
+    SC ← SC − 1
+until SC = 0
+product = A,Q   (2n bits)</pre>
+
+  <h2>4. Why it works</h2>
+  <p>After each shift, the previously added copies of M are worth half as much, which is the same as shifting later copies left. Right shifting the partial product therefore keeps every added M at its correct binary weight. Because Q shifts right too, the multiplier bits are consumed one by one from the least significant end, and the low bits of the product take over the space they free up.</p>
+
+  <h2>5. Counting operations</h2>
+  <ul>
+    <li><b>Shifts:</b> always exactly <b>n</b>, regardless of the numbers.</li>
+    <li><b>Additions:</b> equal to the number of 1-bits in Q, between 0 and n.</li>
+  </ul>
+
+  <h2>6. Worked example: n = 4, M = 1101 (13), Q = 1011 (11)</h2>
+  <table class="plain">
+    <tr><th>Cycle</th><th>Q₀</th><th>Operation</th><th>C</th><th>A</th><th>Q</th><th>SC</th></tr>
+    <tr><td>init</td><td>–</td><td>load</td><td>0</td><td class="mono">0000</td><td class="mono">1011</td><td>4</td></tr>
+    <tr><td rowspan="2">1</td><td rowspan="2">1</td><td>add: 0000 + 1101</td><td>0</td><td class="mono">1101</td><td class="mono">1011</td><td>4</td></tr>
+    <tr><td>shift right</td><td>0</td><td class="mono">0110</td><td class="mono">1101</td><td>3</td></tr>
+    <tr><td rowspan="2">2</td><td rowspan="2">1</td><td>add: 0110 + 1101 = 1 0011</td><td>1</td><td class="mono">0011</td><td class="mono">1101</td><td>3</td></tr>
+    <tr><td>shift right</td><td>0</td><td class="mono">1001</td><td class="mono">1110</td><td>2</td></tr>
+    <tr><td rowspan="2">3</td><td rowspan="2">0</td><td>skip</td><td>0</td><td class="mono">1001</td><td class="mono">1110</td><td>2</td></tr>
+    <tr><td>shift right</td><td>0</td><td class="mono">0100</td><td class="mono">1111</td><td>1</td></tr>
+    <tr><td rowspan="2">4</td><td rowspan="2">1</td><td>add: 0100 + 1101 = 1 0001</td><td>1</td><td class="mono">0001</td><td class="mono">1111</td><td>1</td></tr>
+    <tr><td>shift right</td><td>0</td><td class="mono">1000</td><td class="mono">1111</td><td>0</td></tr>
+  </table>
+  <p>A,Q = 1000 1111 = 143 = 13 × 11 ✓. Three additions (Q has three 1-bits) and four shifts (n = 4).</p>
+
+  <p><a class="btn" href="pretest.html">Next: Pretest →</a></p>
+</main>
+<script src="js/nav.js"></script>
+</body>
+</html>
