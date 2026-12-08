@@ -2,7 +2,7 @@
 
 An interactive, register-level simulator of the **sequential shift-and-add algorithm for unsigned binary multiplication**, with theory, procedure, a pretest and a posttest (five self-check questions each).
 
-Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand), carry flip-flop **C** and a down counter **SC**, for word lengths **n = 4 to 8** bits. Every clock cycle shows the action taken (add M or skip, then shift right) and the contents of C, A, Q; the lab counts additions and shifts and finishes with the 2n-bit product, checked against ordinary multiplication.
+Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand), carry flip-flop **C** and a down counter **SC**, for word lengths **n = 4 to 8** bits. Every step shows the action taken (add M or skip, then shift right) and the contents of C, A, Q; the lab counts additions and shifts and finishes with the 2n-bit product, checked against ordinary multiplication.
 
 **Live demo:** _add the Vercel URL here after deployment_
 
@@ -39,7 +39,7 @@ Expected last line: `Summary: 67 passed, 0 failed`. The same tests run in the br
 | `theory.html` | Short theory, algorithm, worked example |
 | `pretest.html` | 5-question pretest with explanations |
 | `procedure.html` | How to use the simulator, suggested experiments |
-| `simulation.html` | The simulator |
+| `simulation.html` | The simulator: setup, hardware diagram, playback, result, trace table |
 | `posttest.html` | 5-question posttest with explanations |
 | `references.html` | References |
 
@@ -50,7 +50,8 @@ index.html theory.html pretest.html procedure.html
 simulation.html posttest.html references.html
 css/style.css
 js/engine.js     pure algorithm (no DOM): init, step, stepCycle, run, validate
-js/sim-ui.js     simulator page: inputs, controls, rendering, CSV export
+js/datapath.js   SVG hardware diagram (registers, adder, control unit, animated wires)
+js/sim-ui.js     simulator page: inputs, controls, narration, trace table, CSV export
 js/quiz.js       pretest/posttest engine and question bank
 js/nav.js        shared header/navigation
 tests/           test-cases.js (Node + browser), tests.html

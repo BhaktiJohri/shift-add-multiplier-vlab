@@ -27,13 +27,13 @@
         why: 'An addition happens only in cycles where the current Q₀ is 1. 1011 contains three 1-bits, so 3 additions.' },
       { q: 'Which bit decides whether M is added to A in a given cycle?',
         o: ['The most significant bit of M', 'Q₀, the least significant bit of Q', 'The carry flip-flop C', 'The top bit of A'], a: 1,
-        why: 'The control logic looks at Q₀. Q is shifted right each cycle, so every multiplier bit reaches Q₀ in turn.' },
+        why: 'The control unit looks at Q₀. Q is shifted right each cycle, so every multiplier bit reaches Q₀ in turn.' },
       { q: 'What is the role of the carry flip-flop C?',
         o: ['It stores the carry-out of A + M and is shifted into the top bit of A',
             'It counts the clock cycles',
             'It stores the sign of the product',
             'It holds a copy of M'], a: 0,
-        why: 'A + M can need n + 1 bits. C keeps that extra bit and the right shift of C,A,Q moves it into A’s MSB.' },
+        why: 'A + M can need n + 1 bits. C keeps that extra bit and the right shift of C,A,Q moves it into A’s top bit.' },
       { q: 'With n = 4, M = 0011 and Q = 0101, which 8-bit value is in A,Q at the end?',
         o: ['00001111', '00010101', '00001001', '00000101'], a: 0,
         why: '3 × 5 = 15 = 00001111. Q = 0101 has two 1-bits, so two additions of M occur, at weights 1 and 4: 3 + 12 = 15.' }
@@ -44,39 +44,42 @@
   var data = QUIZZES[kind];
   var root = document.getElementById('quiz');
   if (!data || !root) return;
+  var LETTERS = 'ABCD';
 
-  var html = data.map(function (item, i) {
+  var cards = data.map(function (item, i) {
     var opts = item.o.map(function (t, j) {
-      return '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + t + '</label>';
+      return '<label class="opt"><span class="k">' + LETTERS[j] + '</span><input type="radio" name="q' + i + '" value="' + j + '"><span>' + t + '</span></label>';
     }).join('');
-    return '<fieldset class="q" id="q' + i + '" style="border:0;padding:0;margin:18px 0">' +
-      '<legend class="stem">' + (i + 1) + '. ' + item.q + '</legend>' + opts +
-      '<div class="why"></div></fieldset>';
+    return '<fieldset class="qcard" id="q' + i + '">' +
+      '<legend class="stem">' + (i + 1) + '. ' + item.q + '</legend>' + opts + '<div class="why"></div></fieldset>';
   }).join('');
-  root.innerHTML = html +
-    '<p><button class="btn" id="submit">Check answers</button> ' +
-    '<button class="btn quiet" id="retry" hidden>Try again</button></p>' +
-    '<p class="score" id="score" role="status"></p>';
 
-  var submit = document.getElementById('submit');
-  var retry = document.getElementById('retry');
-  var score = document.getElementById('score');
+  root.innerHTML =
+    '<div class="qprog"><span id="answered">0 of ' + data.length + ' answered</span><span class="bar"><i id="qbar"></i></span></div>' + cards +
+    '<div class="quiz-actions"><button class="btn primary lg" id="submit" type="button">Check answers</button>' +
+    '<button class="btn" id="retry" type="button" hidden>Try again</button><span class="score" id="score" role="status"></span></div>';
+
+  var submit = document.getElementById('submit'), retry = document.getElementById('retry');
+  var score = document.getElementById('score'), answered = document.getElementById('answered'), bar = document.getElementById('qbar');
+
+  function count() { return root.querySelectorAll('input:checked').length; }
+  root.addEventListener('change', function () {
+    var c = count();
+    answered.textContent = c + ' of ' + data.length + ' answered';
+    bar.style.width = (c / data.length * 100) + '%';
+  });
 
   submit.addEventListener('click', function () {
-    var right = 0, unanswered = 0;
-    data.forEach(function (item, i) {
-      var box = document.getElementById('q' + i);
-      var pick = box.querySelector('input:checked');
-      if (!pick) { unanswered++; return; }
-    });
-    if (unanswered) { score.textContent = 'Please answer all ' + data.length + ' questions first (' + unanswered + ' left).'; return; }
+    var left = data.length - count();
+    if (left) { score.textContent = 'Answer all ' + data.length + ' questions first (' + left + ' left).'; return; }
+    var right = 0;
     data.forEach(function (item, i) {
       var box = document.getElementById('q' + i);
       var pick = box.querySelector('input:checked');
       var ok = Number(pick.value) === item.a;
       if (ok) right++;
       box.classList.add('checked', ok ? 'right' : 'wrong');
-      var labels = box.querySelectorAll('label');
+      var labels = box.querySelectorAll('.opt');
       labels[Number(pick.value)].classList.add('picked');
       labels[item.a].classList.add('answer');
       box.querySelector('.why').textContent = (ok ? 'Correct. ' : 'Not quite. ') + item.why;
@@ -89,10 +92,12 @@
   retry.addEventListener('click', function () {
     data.forEach(function (item, i) {
       var box = document.getElementById('q' + i);
-      box.className = 'q';
-      box.querySelectorAll('label').forEach(function (l) { l.className = ''; });
+      box.className = 'qcard';
+      box.querySelectorAll('.opt').forEach(function (l) { l.className = 'opt'; });
       box.querySelectorAll('input').forEach(function (r) { r.checked = false; r.disabled = false; });
     });
-    score.textContent = ''; submit.hidden = false; retry.hidden = true;
+    score.textContent = ''; answered.textContent = '0 of ' + data.length + ' answered'; bar.style.width = '0';
+    submit.hidden = false; retry.hidden = true;
+    root.scrollIntoView({ block: 'start' });
   });
 })();
