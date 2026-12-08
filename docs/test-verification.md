@@ -93,6 +93,9 @@ Driving the real simulation page (not just the engine) with the same inputs:
 | n = 8, binary entry 11001000 × 10101101 | product 10000111 00101000 = 34600, "✓ matches", 5 additions, 8 shifts |
 | M = 16 at n = 4 | "Multiplicand M must be an unsigned integer from 0 to 15 for n = 4." and field highlighted |
 | M = abc | "Enter whole decimal numbers in the highlighted field(s)." |
+| Click bit 2 of Q = 1011 on the hardware diagram | Q field changes to 15 (1111) and the registers redraw |
+| n = 8, M = 200, then switch n to 4 | values are fitted to 15, no error shown |
+| Datapath / Flowchart tabs | the flowchart view replaces the diagram and back |
 | Step back from the finished state | last shift removed, SC returns to 1, result panel hidden |
 
 A defect found in this stage: the result panel originally compared the product with M × (final Q),

@@ -7,35 +7,49 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main id="main" class="narrow">
-  <h1>Theory</h1>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="eyebrow">Theory</div>
+  <h1>How shift-and-add multiplication works</h1>
+  <p class="lede">Binary multiplication is long multiplication with only two possible rows: a copy of the multiplicand, or zero.</p>
 
-  <h2>1. Multiplying on paper</h2>
-  <p>In binary, long multiplication is simple: each multiplier bit is either 0 (write 0) or 1 (write a copy of the multiplicand), and each row is shifted one place to the left before everything is added.</p>
-  <table class="plain">
-    <tr><td></td><td class="mono">1 1 0 1</td><td>M = 13</td></tr>
-    <tr><td>×</td><td class="mono">1 0 1 1</td><td>Q = 11</td></tr>
-    <tr><td></td><td class="mono">1 1 0 1</td><td>bit 0 = 1 → M</td></tr>
-    <tr><td></td><td class="mono">1 1 0 1 ·</td><td>bit 1 = 1 → M &lt;&lt; 1</td></tr>
-    <tr><td></td><td class="mono">0 0 0 0 · ·</td><td>bit 2 = 0 → 0</td></tr>
-    <tr><td>+</td><td class="mono">1 1 0 1 · · ·</td><td>bit 3 = 1 → M &lt;&lt; 3</td></tr>
-    <tr><td>=</td><td class="mono">1 0 0 0 1 1 1 1</td><td>143</td></tr>
-  </table>
-  <p>Hardware avoids a wide adder by doing the same job <em>sequentially</em>: instead of shifting M left, it shifts the running total right. The multiplier needs only an n-bit adder and a shift register.</p>
+  <div class="doc">
+    <h2>1 · Multiplying on paper</h2>
+    <p>Each multiplier bit is either 0 (write zeros) or 1 (write a copy of the multiplicand). Every row moves one place left, then all rows are added.</p>
+    <div class="paper">      1101   M = 13
+    × 1011   Q = 11
+    ------
+      1101   bit 0 = 1 → M
+     1101    bit 1 = 1 → M shifted 1
+    0000     bit 2 = 0 → zero
+   1101      bit 3 = 1 → M shifted 3
+  --------
+  10001111   = 143</div>
+    <p style="margin-top:14px">Hardware does the same job <em>sequentially</em>. Instead of shifting M left, it shifts the running total right, so it needs only one n-bit adder and a shift register.</p>
 
-  <h2>2. The registers</h2>
-  <table class="plain">
-    <tr><th>Register</th><th>Size</th><th>Role</th></tr>
-    <tr><td><b>M</b></td><td>n bits</td><td>Multiplicand. Never changes.</td></tr>
-    <tr><td><b>Q</b></td><td>n bits</td><td>Multiplier. Shifts right each cycle, so Q₀ always holds the bit being used; the low half of the product fills in from the left.</td></tr>
-    <tr><td><b>A</b></td><td>n bits</td><td>Accumulator (partial product). Starts at 0; ends holding the high half of the product.</td></tr>
-    <tr><td><b>C</b></td><td>1 bit</td><td>Carry flip-flop. Keeps the carry-out when A + M overflows n bits.</td></tr>
-    <tr><td><b>SC</b></td><td>⌈log₂(n+1)⌉ bits</td><td>Down counter. Starts at n, decremented every cycle; the machine stops at 0.</td></tr>
-  </table>
-  <p>The product is the 2n-bit string <b>A,Q</b> placed side by side.</p>
+    <h2>2 · The registers</h2>
+    <table class="tbl">
+      <thead><tr><th style="width:130px">Register</th><th style="width:150px">Size</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot m"></span><b>M</b></td><td>n bits</td><td>Multiplicand. Never changes.</td></tr>
+        <tr><td><span class="dot q"></span><b>Q</b></td><td>n bits</td><td>Multiplier. Shifts right each cycle, so Q₀ is always the bit in use; the low half of the product fills in from the left.</td></tr>
+        <tr><td><span class="dot a"></span><b>A</b></td><td>n bits</td><td>Accumulator (partial product). Starts at 0; ends holding the high half of the product.</td></tr>
+        <tr><td><span class="dot c"></span><b>C</b></td><td>1 bit</td><td>Carry flip-flop. Keeps the carry-out when A + M overflows n bits.</td></tr>
+        <tr><td><span class="dot sc"></span><b>SC</b></td><td>⌈log₂(n+1)⌉ bits</td><td>Down counter. Starts at n and drops by one each cycle; the machine stops at 0.</td></tr>
+      </tbody>
+    </table>
+    <p>The product is the 2n-bit string <b>A,Q</b> placed side by side.</p>
+  </div>
 
-  <h2>3. The algorithm</h2>
-  <pre class="algo">A ← 0;  C ← 0;  SC ← n
+  <h2 style="margin-top:38px">3 · The hardware</h2>
+  <div class="panel" style="max-width:1000px">
+    <div class="stage" id="figure"></div>
+    <p class="hint" style="margin:10px 0 0">State after the first addition of 13 × 11. <b>Orange wires</b> show what just happened: M and A feed the adder, and its result goes back to C and A.</p>
+  </div>
+
+  <div class="doc">
+    <h2>4 · The algorithm</h2>
+    <pre class="algo">A ← 0;  C ← 0;  SC ← n
 repeat
     if Q₀ = 1 then  C,A ← A + M       (add)
     else            no operation       (skip)
@@ -45,32 +59,39 @@ repeat
 until SC = 0
 product = A,Q   (2n bits)</pre>
 
-  <h2>4. Why it works</h2>
-  <p>After each shift, the previously added copies of M are worth half as much, which is the same as shifting later copies left. Right shifting the partial product therefore keeps every added M at its correct binary weight. Because Q shifts right too, the multiplier bits are consumed one by one from the least significant end, and the low bits of the product take over the space they free up.</p>
+    <h2>5 · Why it works</h2>
+    <p>After each shift, the copies of M added earlier are worth half as much, which is the same as shifting later copies left. Right-shifting the partial product therefore keeps every added M at the correct binary weight. Q shifts right too, so the multiplier bits are used from the least significant end, and the low bits of the product take over the space they free up.</p>
+    <p class="callout key"><b>Counting operations</b>Shifts: always exactly <b>n</b>. Additions: the number of 1-bits in Q, anywhere from 0 to n.</p>
+  </div>
 
-  <h2>5. Counting operations</h2>
-  <ul>
-    <li><b>Shifts:</b> always exactly <b>n</b>, regardless of the numbers.</li>
-    <li><b>Additions:</b> equal to the number of 1-bits in Q, between 0 and n.</li>
-  </ul>
-
-  <h2>6. Worked example: n = 4, M = 1101 (13), Q = 1011 (11)</h2>
-  <table class="plain">
-    <tr><th>Cycle</th><th>Q₀</th><th>Operation</th><th>C</th><th>A</th><th>Q</th><th>SC</th></tr>
-    <tr><td>init</td><td>–</td><td>load</td><td>0</td><td class="mono">0000</td><td class="mono">1011</td><td>4</td></tr>
-    <tr><td rowspan="2">1</td><td rowspan="2">1</td><td>add: 0000 + 1101</td><td>0</td><td class="mono">1101</td><td class="mono">1011</td><td>4</td></tr>
-    <tr><td>shift right</td><td>0</td><td class="mono">0110</td><td class="mono">1101</td><td>3</td></tr>
-    <tr><td rowspan="2">2</td><td rowspan="2">1</td><td>add: 0110 + 1101 = 1 0011</td><td>1</td><td class="mono">0011</td><td class="mono">1101</td><td>3</td></tr>
-    <tr><td>shift right</td><td>0</td><td class="mono">1001</td><td class="mono">1110</td><td>2</td></tr>
-    <tr><td rowspan="2">3</td><td rowspan="2">0</td><td>skip</td><td>0</td><td class="mono">1001</td><td class="mono">1110</td><td>2</td></tr>
-    <tr><td>shift right</td><td>0</td><td class="mono">0100</td><td class="mono">1111</td><td>1</td></tr>
-    <tr><td rowspan="2">4</td><td rowspan="2">1</td><td>add: 0100 + 1101 = 1 0001</td><td>1</td><td class="mono">0001</td><td class="mono">1111</td><td>1</td></tr>
-    <tr><td>shift right</td><td>0</td><td class="mono">1000</td><td class="mono">1111</td><td>0</td></tr>
-  </table>
-  <p>A,Q = 1000 1111 = 143 = 13 × 11 ✓. Three additions (Q has three 1-bits) and four shifts (n = 4).</p>
-
-  <p><a class="btn" href="pretest.html">Next: Pretest →</a></p>
+  <h2>6 · Worked example: n = 4, M = 1101 (13), Q = 1011 (11)</h2>
+  <div style="max-width:900px">
+    <table class="tbl">
+      <thead><tr><th style="width:70px">Cycle</th><th style="width:50px">Q₀</th><th>Operation</th><th style="width:60px"><span class="dot c"></span>C</th><th style="width:110px"><span class="dot a"></span>A</th><th style="width:110px"><span class="dot q"></span>Q</th><th style="width:60px"><span class="dot sc"></span>SC</th></tr></thead>
+      <tbody>
+        <tr><td>–</td><td></td><td><span class="tag init">LOAD</span></td><td class="mono">0</td><td class="bits">0000</td><td class="bits">1011</td><td class="mono">4</td></tr>
+        <tr><td class="mono">1</td><td class="mono">1</td><td><span class="tag add">ADD</span> 0000 + 1101</td><td class="mono">0</td><td class="bits">1101</td><td class="bits">1011</td><td class="mono">4</td></tr>
+        <tr><td>↳</td><td></td><td><span class="tag shift">SHIFT</span> right</td><td class="mono">0</td><td class="bits">0110</td><td class="bits">1101</td><td class="mono">3</td></tr>
+        <tr><td class="mono">2</td><td class="mono">1</td><td><span class="tag add">ADD</span> 0110 + 1101 = 1 0011</td><td class="mono">1</td><td class="bits">0011</td><td class="bits">1101</td><td class="mono">3</td></tr>
+        <tr><td>↳</td><td></td><td><span class="tag shift">SHIFT</span> right</td><td class="mono">0</td><td class="bits">1001</td><td class="bits">1110</td><td class="mono">2</td></tr>
+        <tr><td class="mono">3</td><td class="mono">0</td><td><span class="tag skip">SKIP</span> no addition</td><td class="mono">0</td><td class="bits">1001</td><td class="bits">1110</td><td class="mono">2</td></tr>
+        <tr><td>↳</td><td></td><td><span class="tag shift">SHIFT</span> right</td><td class="mono">0</td><td class="bits">0100</td><td class="bits">1111</td><td class="mono">1</td></tr>
+        <tr><td class="mono">4</td><td class="mono">1</td><td><span class="tag add">ADD</span> 0100 + 1101 = 1 0001</td><td class="mono">1</td><td class="bits">0001</td><td class="bits">1111</td><td class="mono">1</td></tr>
+        <tr><td>↳</td><td></td><td><span class="tag shift">SHIFT</span> right</td><td class="mono">0</td><td class="bits">1000</td><td class="bits">1111</td><td class="mono">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc"><p>A,Q = 1000 1111 = 143 = 13 × 11 ✓. Three additions (Q has three 1-bits) and four shifts (n = 4).</p></div>
 </main>
 <script src="js/nav.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/datapath.js"></script>
+<script>
+  (function () {
+    var E = ShiftAdd, s0 = E.init(4, 13, 11), s1 = E.step(s0);
+    var dp = Datapath.create(document.getElementById('figure'), 4, {});
+    dp.update(s1, s0);
+  })();
+</script>
 </body>
 </html>

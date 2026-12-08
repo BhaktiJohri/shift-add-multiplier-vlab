@@ -8,88 +8,116 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<main id="main">
-  <h1>Simulation</h1>
-  <p class="lede">Enter an n-bit multiplicand <b>M</b> and multiplier <b>Q</b>, then step through the hardware one micro-operation at a time.</p>
+<main id="main" class="content wide">
+  <div class="eyebrow">Simulation</div>
+  <h1>Multiply two numbers, one clock cycle at a time</h1>
+  <p class="lede">Pick the inputs, then press <b>Next step</b> and watch the data move through the hardware.</p>
 
-  <section class="card" aria-labelledby="h-in">
-    <h2 id="h-in" style="margin-top:0">1 · Inputs</h2>
-    <div class="inputs">
-      <div class="field"><label for="n">Word length n</label>
-        <select id="n"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-      <div class="field"><label for="fmt">Enter values as</label>
-        <select id="fmt"><option value="dec">Decimal</option><option value="bin">Binary</option></select></div>
-      <div class="field"><label for="M">Multiplicand M</label><input id="M" value="13" inputmode="numeric" autocomplete="off"></div>
-      <div class="field"><label for="Q">Multiplier Q</label><input id="Q" value="11" inputmode="numeric" autocomplete="off"></div>
-      <button class="btn" id="load">Load registers</button>
-      <button class="btn secondary" id="rand">Random values</button>
+  <!-- 1 · SETUP -->
+  <section class="panel" aria-labelledby="h-setup" style="margin-top:22px">
+    <div class="panel-h"><h2 id="h-setup"><span class="step">1</span> Set up the registers</h2></div>
+    <div class="setup">
+      <div class="ctrl"><span class="lbl" id="l-n">Bits (n)</span>
+        <div class="seg" id="nSeg" role="group" aria-labelledby="l-n"></div></div>
+      <div class="ctrl"><label class="lbl" for="M"><span class="dot m"></span>Multiplicand M</label>
+        <input id="M" value="13" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+      <div class="ctrl"><label class="lbl" for="Q"><span class="dot q"></span>Multiplier Q</label>
+        <input id="Q" value="11" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+      <div class="ctrl"><span class="lbl" id="l-r">Number format</span>
+        <div class="seg" id="fmtSeg" role="group" aria-labelledby="l-r">
+          <button type="button" data-fmt="dec" aria-pressed="true">Decimal</button>
+          <button type="button" data-fmt="bin" aria-pressed="false">Binary</button></div></div>
+      <div class="actions">
+        <button class="btn" id="rand" type="button">🎲 Random</button>
+        <button class="btn primary" id="load" type="button">Load</button>
+      </div>
     </div>
+    <div class="chips" id="chips"><span>Try an example:</span></div>
     <p class="err" id="err" role="alert"></p>
   </section>
 
-  <div class="sim-grid">
-    <div>
-      <section class="card" aria-labelledby="h-reg">
-        <h2 id="h-reg" style="margin-top:0">2 · Registers</h2>
-        <div class="regs" id="regs" aria-live="off"></div>
-        <div class="controls">
-          <button class="btn" id="micro">Next micro-step ▸</button>
-          <button class="btn secondary" id="cycle">Full clock cycle ⏭</button>
-          <button class="btn secondary" id="run">▶ Run</button>
-          <button class="btn quiet" id="back">◂ Step back</button>
-          <button class="btn quiet" id="reset">↺ Reset</button>
-          <label class="speed">Speed <input type="range" id="speed" min="1" max="10" value="5" aria-label="Run speed"></label>
+  <!-- 2 · HARDWARE -->
+  <section class="panel" aria-labelledby="h-hw" style="margin-top:18px">
+    <div class="panel-h">
+      <h2 id="h-hw"><span class="step">2</span> Watch the hardware</h2>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span class="hint" id="editHint">Tip: click a bit of <b>M</b> or <b>Q</b> to flip it.</span>
+        <div class="stage-tabs" role="tablist" aria-label="View">
+          <button role="tab" id="tab-dp" aria-selected="true" aria-controls="stage" type="button">Datapath</button>
+          <button role="tab" id="tab-fl" aria-selected="false" aria-controls="flowview" type="button">Flowchart</button>
         </div>
-      </section>
-
-      <section class="card" aria-labelledby="h-now">
-        <h2 id="h-now" style="margin-top:0">3 · What just happened</h2>
-        <p class="explain" id="explain" role="status" aria-live="polite">Load values to begin.</p>
-        <div class="counters">
-          <div class="counter"><b id="cAdds">0</b><span>additions</span></div>
-          <div class="counter"><b id="cShifts">0</b><span>shifts</span></div>
-          <div class="counter"><b id="cCycle">0</b><span>cycle</span></div>
-          <div class="counter"><b id="cSC">–</b><span>counter SC</span></div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="h-tab">
-        <h2 id="h-tab" style="margin-top:0">4 · Cycle-by-cycle table</h2>
-        <div class="tablewrap">
-          <table class="trace" id="trace">
-            <thead><tr><th>Cycle</th><th>Q₀</th><th>Operation</th><th>C</th><th>A</th><th>Q</th><th>SC</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p style="margin-bottom:0"><button class="btn quiet" id="csv" disabled>Download table as CSV</button></p>
-      </section>
-
-      <section class="card result" id="result" aria-labelledby="h-res">
-        <h2 id="h-res" style="margin-top:0">5 · Result</h2>
-        <p>Product (A,Q): <span class="big" id="prodBin"></span> = <span class="big" id="prodDec"></span></p>
-        <p>Arithmetic check: <span class="mono" id="check"></span> <span class="verdict" id="verdict"></span></p>
-        <p id="insight" class="note"></p>
-      </section>
+      </div>
     </div>
 
-    <aside class="card" aria-labelledby="h-flow">
-      <h2 id="h-flow" style="margin-top:0">Flowchart</h2>
+    <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-dp"></div>
+    <div class="stage flowview" id="flowview" role="tabpanel" aria-labelledby="tab-fl" hidden>
       <div class="flow" id="flow">
-        <div class="fnode" data-n="init">A ← 0, C ← 0<br>SC ← n</div><div class="farrow">▼</div>
-        <div class="fnode dec" data-n="dec">Q₀ = 1 ?</div>
+        <div class="fnode" data-n="init">Start: A ← 0, C ← 0, SC ← n</div><div class="farrow">▼</div>
+        <div class="fnode dec" data-n="dec">Is Q₀ = 1 ?</div>
         <div class="fbranch">
-          <div class="fnode" data-n="add">Yes: C,A ← A + M</div>
-          <div class="fnode" data-n="skip">No: skip</div>
+          <div class="fnode" data-n="add"><b>Yes</b> · C,A ← A + M</div>
+          <div class="fnode" data-n="skip"><b>No</b> · skip</div>
         </div><div class="farrow">▼</div>
-        <div class="fnode" data-n="shift">Shift right C,A,Q<br>SC ← SC − 1</div><div class="farrow">▼</div>
-        <div class="fnode dec" data-n="test">SC = 0 ?<br><small>No → back to Q₀ test</small></div><div class="farrow">▼ Yes</div>
-        <div class="fnode" data-n="done">Product = A,Q</div>
+        <div class="fnode" data-n="shift">Shift C,A,Q right · SC ← SC − 1</div><div class="farrow">▼</div>
+        <div class="fnode dec" data-n="test">Is SC = 0 ? <small>(no → back to the Q₀ test)</small></div><div class="farrow">▼ yes</div>
+        <div class="fnode" data-n="done">Stop · product = A,Q</div>
       </div>
-    </aside>
-  </div>
+      <p class="flownote">The highlighted box is the micro-operation that has just happened. Step through to follow the loop.</p>
+    </div>
+
+    <div class="narr" aria-live="polite">
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="what" id="what">Load values to begin.</div>
+      <div class="stats">
+        <div class="stat"><b id="sAdds">0</b><span>ADDITIONS</span></div>
+        <div class="stat"><b id="sShifts">0</b><span>SHIFTS</span></div>
+        <div class="stat"><b id="sStep">0/0</b><span>STEP</span></div>
+      </div>
+    </div>
+
+    <div class="playbar" role="toolbar" aria-label="Playback controls">
+      <button class="btn" id="back" type="button" title="Step back (←)">◀ Back</button>
+      <button class="btn primary lg" id="micro" type="button" title="Next step (→ or Space)">Next step ▶</button>
+      <button class="btn" id="cycle" type="button" title="Do add/skip and shift together">Full cycle ⏭</button>
+      <button class="btn" id="run" type="button">▶ Play</button>
+      <span class="grow"></span>
+      <label class="speed">Speed <input type="range" id="speed" min="1" max="10" value="5"></label>
+      <button class="btn ghost" id="reset" type="button">↺ Reset</button>
+      <span class="hint">Keys: <span class="kbd">←</span> <span class="kbd">→</span></span>
+    </div>
+  </section>
+
+  <!-- 3 · RESULT -->
+  <section class="panel result" id="result" aria-labelledby="h-res">
+    <div class="panel-h"><h2 id="h-res"><span class="step" style="background:var(--ok)">✓</span> Result</h2><span class="verdict" id="verdict"></span></div>
+    <div class="row">
+      <div><div class="hint">Product in A,Q (2n bits)</div><div class="prod"><span class="pa" id="pA"></span> <span class="pq" id="pQ"></span></div></div>
+      <div><div class="hint">In decimal</div><div class="prod" id="pDec"></div></div>
+      <div><div class="hint">Arithmetic check</div><div class="eqn" id="check"></div></div>
+    </div>
+    <p id="insight"></p>
+  </section>
+
+  <!-- 4 · TRACE -->
+  <section class="panel" aria-labelledby="h-tr" style="margin-top:18px">
+    <div class="panel-h">
+      <h2 id="h-tr"><span class="step">3</span> Cycle-by-cycle trace</h2>
+      <button class="btn sm" id="csv" type="button" disabled>Download CSV</button>
+    </div>
+    <div class="tracewrap">
+      <table class="trace" id="trace">
+        <thead><tr>
+          <th>Cycle</th><th>Q₀</th><th>Operation</th>
+          <th><span class="dot c"></span>C</th><th><span class="dot a"></span>A</th><th><span class="dot q"></span>Q</th><th><span class="dot sc"></span>SC</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 <script src="js/nav.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/datapath.js"></script>
 <script src="js/sim-ui.js"></script>
 </body>
 </html>

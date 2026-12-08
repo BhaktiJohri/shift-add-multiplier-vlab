@@ -8,32 +8,43 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main id="main" class="narrow">
-  <h1>Shift-and-Add Multiplier</h1>
-  <p class="lede">A virtual lab on sequential unsigned binary multiplication, built from registers A, Q, M, a carry flip-flop C and a down counter.</p>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="doc">
+    <div class="eyebrow">Computer Organisation · Experiment</div>
+    <h1>Shift-and-Add Multiplier</h1>
+    <p class="lede">See how a processor multiplies two binary numbers using nothing but an adder and a shifter, one clock cycle at a time.</p>
 
-  <h2>Aim</h2>
-  <p>To understand how a processor multiplies two unsigned n-bit numbers using only an adder and a shifter, by watching the contents of C, A and Q change in every clock cycle.</p>
+    <h2>Aim</h2>
+    <p>To understand sequential unsigned binary multiplication by watching the registers <b>A</b>, <b>Q</b>, <b>M</b>, the carry flip-flop <b>C</b> and the counter <b>SC</b> change in every clock cycle.</p>
 
-  <h2>Learning outcomes</h2>
-  <ul>
-    <li>Name the registers of the multiplier datapath and say what each one holds.</li>
-    <li>Explain, for any cycle, why M was added or skipped, and what the right shift does.</li>
-    <li>Predict the number of additions (the number of 1-bits in Q) and shifts (always n).</li>
-    <li>Read the 2n-bit product from A and Q and check it against ordinary multiplication.</li>
-  </ul>
+    <h2>By the end you will be able to</h2>
+    <ul class="outcomes">
+      <li>Name each register of the multiplier datapath and say what it holds.</li>
+      <li>Explain, for any cycle, why M was added or skipped and what the right shift does.</li>
+      <li>Predict the number of additions (the 1-bits in Q) and shifts (always n).</li>
+      <li>Read the 2n-bit product from A and Q and check it against ordinary multiplication.</li>
+    </ul>
 
-  <h2>How to use this lab</h2>
-  <ol>
-    <li><a href="theory.html">Theory</a> – read the short explanation and worked example.</li>
-    <li><a href="pretest.html">Pretest</a> – five questions to check what you already know.</li>
-    <li><a href="procedure.html">Procedure</a> – how the simulator works.</li>
-    <li><a href="simulation.html">Simulation</a> – run your own multiplications, one step at a time.</li>
-    <li><a href="posttest.html">Posttest</a> – five questions to check what you learned.</li>
-  </ol>
-  <p><a class="btn" href="theory.html">Start with the theory →</a> <a class="btn secondary" href="simulation.html">Go straight to the simulation</a></p>
+    <h2>Colour guide</h2>
+    <p>Each register keeps its colour everywhere in the lab: in the diagram, the narration and the trace table.</p>
+    <div class="legend-row">
+      <span><i class="dot m"></i>M multiplicand</span><span><i class="dot a"></i>A accumulator</span><span><i class="dot q"></i>Q multiplier</span>
+      <span><i class="dot c"></i>C carry</span><span><i class="dot sc"></i>SC counter</span>
+    </div>
 
-  <p class="note">Everything runs in your browser; nothing is sent anywhere. Automated checks of the simulator against hand-calculated values are on the <a href="tests/tests.html">test page</a>.</p>
+    <h2>Your path through the lab</h2>
+    <div class="card-grid">
+      <a class="panel tile" href="theory.html"><div class="ic" style="background:#eff6ff;color:#1d4ed8">1</div><h3>Theory</h3><p>The idea, the registers, and a worked example.</p></a>
+      <a class="panel tile" href="pretest.html"><div class="ic" style="background:#f5f3ff;color:#6d28d9">2</div><h3>Pretest</h3><p>Five quick questions to check your starting point.</p></a>
+      <a class="panel tile" href="procedure.html"><div class="ic" style="background:#f0fdfa;color:#0f766e">3</div><h3>Procedure</h3><p>How to use the simulator, plus experiments to try.</p></a>
+      <a class="panel tile" href="simulation.html"><div class="ic" style="background:#fff4ea;color:#c2410c">4</div><h3>Simulation</h3><p>Run your own multiplications step by step.</p></a>
+      <a class="panel tile" href="posttest.html"><div class="ic" style="background:#fff1f2;color:#be123c">5</div><h3>Posttest</h3><p>Five questions to show what you learned.</p></a>
+    </div>
+    <p><a class="btn primary lg" href="theory.html">Start with the theory →</a> <a class="btn lg" href="simulation.html">Jump to the simulation</a></p>
+
+    <p class="callout"><b>Good to know</b>Everything runs in your browser and nothing is sent anywhere. Automated checks of the simulator against hand-calculated values are on the <a href="tests/tests.html">test page</a>.</p>
+  </div>
 </main>
 <script src="js/nav.js"></script>
 </body>

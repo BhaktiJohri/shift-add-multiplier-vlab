@@ -7,33 +7,37 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main id="main" class="narrow">
-  <h1>Procedure</h1>
-  <ol>
-    <li><b>Choose n.</b> Pick the word length from 4 to 8 bits on the <a href="simulation.html">Simulation</a> page.</li>
-    <li><b>Enter M and Q.</b> Type them in decimal or binary (switch with “Enter values as”). Allowed range: 0 to 2ⁿ − 1. Invalid input is highlighted with an explanation. “Random values” fills both for you.</li>
-    <li><b>Load registers.</b> Click <i>Load registers</i> (or press Enter in a field). A is cleared, C is cleared, SC is set to n.</li>
-    <li><b>Step through.</b>
-      <ul>
-        <li><i>Next micro-step</i> performs one operation: first the add-or-skip decision, then the shift.</li>
-        <li><i>Full clock cycle</i> performs both together.</li>
-        <li><i>Run</i> plays automatically; use the speed slider; click again to pause.</li>
-        <li><i>Step back</i> undoes the last micro-step; <i>Reset</i> returns to the loaded values.</li>
-      </ul></li>
-    <li><b>Observe.</b> After every step note the highlighted Q₀ bit, the sentence under “What just happened”, the active box in the flowchart, the changed bits (they flash) and the new row in the table.</li>
-    <li><b>Predict before you click.</b> Before each cycle, say whether M will be added and what A,Q will look like after the shift.</li>
-    <li><b>Read the result.</b> When SC reaches 0, the result panel shows A,Q in binary and decimal, compares it with M × Q, and reports the additions and shifts.</li>
-    <li><b>Export.</b> Use <i>Download table as CSV</i> to keep your trace.</li>
-  </ol>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="doc">
+    <div class="eyebrow">Procedure</div>
+    <h1>How to use the simulator</h1>
+    <p class="lede">Five minutes is enough to learn the controls. The rest is exploring.</p>
 
-  <h2>Suggested experiments</h2>
-  <ul>
-    <li>Run M = 13, Q = 11 with n = 4 and compare with the worked example in the Theory.</li>
-    <li>Use Q = 0, then Q = 2ⁿ − 1. How do additions change? Do shifts change?</li>
-    <li>Try M = 2ⁿ − 1 and Q = 2ⁿ − 1 and watch C become 1. Why does the carry never get lost?</li>
-    <li>Use the same M and Q at n = 4, 6 and 8. What stays the same, and what grows?</li>
-  </ul>
-  <p><a class="btn" href="simulation.html">Open the simulation →</a></p>
+    <ol class="steps">
+      <li><b>Choose the word length n.</b>Press 4, 5, 6, 7 or 8 in the <i>Bits</i> selector. The diagram redraws with n-bit registers.</li>
+      <li><b>Enter M and Q.</b>Type them in decimal or binary (use <i>Number format</i>), or click a bit of M or Q in the diagram to flip it. You can also pick an example chip or press <i>Random</i>. Allowed range: 0 to 2ⁿ − 1.</li>
+      <li><b>Load.</b>Press <i>Load</i> (or Enter). A and C are cleared and SC is set to n. Invalid input is highlighted with a clear message.</li>
+      <li><b>Step through.</b>
+        <ul>
+          <li><i>Next step</i> performs one micro-operation: first the add-or-skip decision, then the shift. The keys <span class="kbd">→</span> and <span class="kbd">Space</span> do the same.</li>
+          <li><i>Full cycle</i> performs the add-or-skip and the shift together.</li>
+          <li><i>Play</i> runs automatically; use <i>Speed</i> to slow it down. <i>Back</i> (or <span class="kbd">←</span>) undoes a step; <i>Reset</i> returns to the loaded values.</li>
+        </ul></li>
+      <li><b>Predict, then click.</b>The control unit shows what comes <i>next</i>, and the narration under the diagram explains what just happened. Before pressing Next step, say what A, C and Q will look like afterwards.</li>
+      <li><b>Read the diagram.</b>Orange animated wires show data that just moved. Blue dotted wires show what will move next. The yellow Q₀ cell is the bit about to decide.</li>
+      <li><b>Check the result.</b>When SC reaches 0, a result panel shows A,Q in binary and decimal, compares it with M × Q, and explains the addition and shift counts. The trace table keeps every step; <i>Download CSV</i> saves it.</li>
+    </ol>
+
+    <h2>Experiments to try</h2>
+    <div class="card-grid">
+      <div class="panel"><h3>The worked example</h3><p>Run 13 × 11 at n = 4 and compare every row with the table on the Theory page.</p></div>
+      <div class="panel"><h3>Extreme multipliers</h3><p>Use Q = 0, then Q = 2ⁿ − 1. How do the additions change? Do the shifts change?</p></div>
+      <div class="panel"><h3>Watch the carry</h3><p>Try 15 × 15. When does C become 1, and where does that carry end up after the shift?</p></div>
+      <div class="panel"><h3>Grow the width</h3><p>Use the same M and Q at n = 4, 6 and 8. What stays the same and what grows?</p></div>
+    </div>
+    <p><a class="btn primary lg" href="simulation.html">Open the simulation →</a></p>
+  </div>
 </main>
 <script src="js/nav.js"></script>
 </body>
