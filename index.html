@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift-and-Add Multiplier – Virtual Lab</title>
+<meta name="description" content="Interactive register-level simulator of the sequential shift-and-add algorithm for unsigned binary multiplication.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main" class="narrow">
+  <h1>Shift-and-Add Multiplier</h1>
+  <p class="lede">A virtual lab on sequential unsigned binary multiplication, built from registers A, Q, M, a carry flip-flop C and a down counter.</p>
+
+  <h2>Aim</h2>
+  <p>To understand how a processor multiplies two unsigned n-bit numbers using only an adder and a shifter, by watching the contents of C, A and Q change in every clock cycle.</p>
+
+  <h2>Learning outcomes</h2>
+  <ul>
+    <li>Name the registers of the multiplier datapath and say what each one holds.</li>
+    <li>Explain, for any cycle, why M was added or skipped, and what the right shift does.</li>
+    <li>Predict the number of additions (the number of 1-bits in Q) and shifts (always n).</li>
+    <li>Read the 2n-bit product from A and Q and check it against ordinary multiplication.</li>
+  </ul>
+
+  <h2>How to use this lab</h2>
+  <ol>
+    <li><a href="theory.html">Theory</a> – read the short explanation and worked example.</li>
+    <li><a href="pretest.html">Pretest</a> – five questions to check what you already know.</li>
+    <li><a href="procedure.html">Procedure</a> – how the simulator works.</li>
+    <li><a href="simulation.html">Simulation</a> – run your own multiplications, one step at a time.</li>
+    <li><a href="posttest.html">Posttest</a> – five questions to check what you learned.</li>
+  </ol>
+  <p><a class="btn" href="theory.html">Start with the theory →</a> <a class="btn secondary" href="simulation.html">Go straight to the simulation</a></p>
+
+  <p class="note">Everything runs in your browser; nothing is sent anywhere. Automated checks of the simulator against hand-calculated values are on the <a href="tests/tests.html">test page</a>.</p>
+</main>
+<script src="js/nav.js"></script>
+</body>
+</html>

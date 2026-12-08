@@ -1,0 +1,85 @@
+# Shift-and-Add Multiplier — Virtual Lab
+
+An interactive, register-level simulator of the **sequential shift-and-add algorithm for unsigned binary multiplication**, with theory, procedure, a pretest and a posttest (five self-check questions each).
+
+Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand), carry flip-flop **C** and a down counter **SC**, for word lengths **n = 4 to 8** bits. Every clock cycle shows the action taken (add M or skip, then shift right) and the contents of C, A, Q; the lab counts additions and shifts and finishes with the 2n-bit product, checked against ordinary multiplication.
+
+**Live demo:** _add the Vercel URL here after deployment_
+
+## Run it locally
+
+No build step and no dependencies: it is plain HTML, CSS and JavaScript.
+
+**Option 1 — open the file.** Double-click `index.html`. (Everything works from `file://`.)
+
+**Option 2 — any static server**, for example:
+
+```
+python -m http.server 8000      # then open http://localhost:8000
+```
+or
+```
+npx serve .
+```
+
+## Run the tests
+
+Automated checks against hand-calculated values (see `docs/test-verification.md`):
+
+```
+node tests/test-cases.js
+```
+Expected last line: `Summary: 67 passed, 0 failed`. The same tests run in the browser at `tests/tests.html`.
+
+## Pages
+
+| Page | Purpose |
+|---|---|
+| `index.html` | Aim, outcomes, how to use the lab |
+| `theory.html` | Short theory, algorithm, worked example |
+| `pretest.html` | 5-question pretest with explanations |
+| `procedure.html` | How to use the simulator, suggested experiments |
+| `simulation.html` | The simulator |
+| `posttest.html` | 5-question posttest with explanations |
+| `references.html` | References |
+
+## Project layout
+
+```
+index.html theory.html pretest.html procedure.html
+simulation.html posttest.html references.html
+css/style.css
+js/engine.js     pure algorithm (no DOM): init, step, stepCycle, run, validate
+js/sim-ui.js     simulator page: inputs, controls, rendering, CSV export
+js/quiz.js       pretest/posttest engine and question bank
+js/nav.js        shared header/navigation
+tests/           test-cases.js (Node + browser), tests.html
+docs/            test-verification.md, report
+vercel.json
+```
+
+## Deploy on Vercel
+
+The site is static, so no build command is needed.
+
+1. Push this folder to a GitHub repository.
+2. On vercel.com choose **Add New → Project**, import the repository.
+3. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Click **Deploy**.
+
+Every later push to the main branch redeploys automatically.
+
+## How the simulator works
+
+`js/engine.js` implements the algorithm as a state machine. Each state is an immutable object (`M, Q, A, C, SC, cycle, phase, adds, shifts…`); `step()` performs one micro-operation (add-or-skip, or shift) and returns the next state. The UI keeps every state in a history array, which is what makes **Step back** and the cycle table possible.
+
+```
+A ← 0; C ← 0; SC ← n
+repeat
+    if Q0 = 1 then C,A ← A + M      (add)   else skip
+    shift right C,A,Q               (C → A[n-1], A[0] → Q[n-1], 0 → C)
+    SC ← SC − 1
+until SC = 0
+product = A,Q   (2n bits)
+```
+
+Additions = number of 1-bits in Q; shifts = n.

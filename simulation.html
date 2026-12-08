@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation – Shift-and-Add Multiplier Virtual Lab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <h1>Simulation</h1>
+  <p class="lede">Enter an n-bit multiplicand <b>M</b> and multiplier <b>Q</b>, then step through the hardware one micro-operation at a time.</p>
+
+  <section class="card" aria-labelledby="h-in">
+    <h2 id="h-in" style="margin-top:0">1 · Inputs</h2>
+    <div class="inputs">
+      <div class="field"><label for="n">Word length n</label>
+        <select id="n"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="field"><label for="fmt">Enter values as</label>
+        <select id="fmt"><option value="dec">Decimal</option><option value="bin">Binary</option></select></div>
+      <div class="field"><label for="M">Multiplicand M</label><input id="M" value="13" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="Q">Multiplier Q</label><input id="Q" value="11" inputmode="numeric" autocomplete="off"></div>
+      <button class="btn" id="load">Load registers</button>
+      <button class="btn secondary" id="rand">Random values</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <div class="sim-grid">
+    <div>
+      <section class="card" aria-labelledby="h-reg">
+        <h2 id="h-reg" style="margin-top:0">2 · Registers</h2>
+        <div class="regs" id="regs" aria-live="off"></div>
+        <div class="controls">
+          <button class="btn" id="micro">Next micro-step ▸</button>
+          <button class="btn secondary" id="cycle">Full clock cycle ⏭</button>
+          <button class="btn secondary" id="run">▶ Run</button>
+          <button class="btn quiet" id="back">◂ Step back</button>
+          <button class="btn quiet" id="reset">↺ Reset</button>
+          <label class="speed">Speed <input type="range" id="speed" min="1" max="10" value="5" aria-label="Run speed"></label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-now">
+        <h2 id="h-now" style="margin-top:0">3 · What just happened</h2>
+        <p class="explain" id="explain" role="status" aria-live="polite">Load values to begin.</p>
+        <div class="counters">
+          <div class="counter"><b id="cAdds">0</b><span>additions</span></div>
+          <div class="counter"><b id="cShifts">0</b><span>shifts</span></div>
+          <div class="counter"><b id="cCycle">0</b><span>cycle</span></div>
+          <div class="counter"><b id="cSC">–</b><span>counter SC</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-tab">
+        <h2 id="h-tab" style="margin-top:0">4 · Cycle-by-cycle table</h2>
+        <div class="tablewrap">
+          <table class="trace" id="trace">
+            <thead><tr><th>Cycle</th><th>Q₀</th><th>Operation</th><th>C</th><th>A</th><th>Q</th><th>SC</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0"><button class="btn quiet" id="csv" disabled>Download table as CSV</button></p>
+      </section>
+
+      <section class="card result" id="result" aria-labelledby="h-res">
+        <h2 id="h-res" style="margin-top:0">5 · Result</h2>
+        <p>Product (A,Q): <span class="big" id="prodBin"></span> = <span class="big" id="prodDec"></span></p>
+        <p>Arithmetic check: <span class="mono" id="check"></span> <span class="verdict" id="verdict"></span></p>
+        <p id="insight" class="note"></p>
+      </section>
+    </div>
+
+    <aside class="card" aria-labelledby="h-flow">
+      <h2 id="h-flow" style="margin-top:0">Flowchart</h2>
+      <div class="flow" id="flow">
+        <div class="fnode" data-n="init">A ← 0, C ← 0<br>SC ← n</div><div class="farrow">▼</div>
+        <div class="fnode dec" data-n="dec">Q₀ = 1 ?</div>
+        <div class="fbranch">
+          <div class="fnode" data-n="add">Yes: C,A ← A + M</div>
+          <div class="fnode" data-n="skip">No: skip</div>
+        </div><div class="farrow">▼</div>
+        <div class="fnode" data-n="shift">Shift right C,A,Q<br>SC ← SC − 1</div><div class="farrow">▼</div>
+        <div class="fnode dec" data-n="test">SC = 0 ?<br><small>No → back to Q₀ test</small></div><div class="farrow">▼ Yes</div>
+        <div class="fnode" data-n="done">Product = A,Q</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="js/nav.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sim-ui.js"></script>
+</body>
+</html>
