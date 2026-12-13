@@ -44,5 +44,6 @@
     document.getElementById('burger').setAttribute('aria-expanded', String(open));
   }
   setOpen(!wide && !small.matches);
+  if (window.innerWidth < 700) { var d = document.querySelector('details.instr'); if (d) d.removeAttribute('open'); }
   document.getElementById('burger').addEventListener('click', function () { setOpen(document.body.classList.contains('nav-closed')); });
 })();

@@ -60,7 +60,7 @@
     submitted = true; $('submit').disabled = true;
     $('verdict').className = 'verdict ' + (ok ? 'ok' : 'bad');
     $('verdict').textContent = ok ? '✓ Correct: ' + exp + ' (' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's') + ')'
-      : '✗ Incorrect. A,Q = ' + E.toBin(s.A, s.n) + ' ' + E.toBin(s.Q, s.n) + ' = ' + E.product(s) + ', expected ' + exp + '.';
+      : '✗ Not correct: you entered ' + ans + '. The register pair A,Q = ' + E.toBin(s.A, s.n) + ' ' + E.toBin(s.Q, s.n) + ' holds ' + exp + ' (' + task.M + ' × ' + task.Q + '). Read it again.';
     var log = [];
     try { log = JSON.parse(localStorage.getItem('sam-perf') || '[]'); } catch (e) {}
     log.push({ task: task.label, steps: steps, mistakes: mistakes, answer: ans, expected: exp, ok: ok });

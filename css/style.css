@@ -163,5 +163,5 @@ details.ans { margin: 8px 0 18px; } details.ans summary { cursor: pointer; color
   .work, .work.p3 { grid-template-columns: 1fr; }
   .vl-title { font-size: 20px; } .vl-brand span:last-child { display: none; }
 }
-@media (max-width: 640px) { .vl-actions .vl-pill:first-child { display: none; } .vl-burger { padding: 4px 12px; } .doc p, .doc li { text-align: left; font-size: 17px; } }
+@media (max-width: 640px) { .vl-actions .vl-pill:first-child, .vl-brand { display: none; } .vl-burger { padding: 4px 12px; } .vl-bar { gap: 8px; padding: 8px 10px; } .vl-title { font-size: 17px; } .vl-pill { padding: 7px 12px; font-size: 13px; } .tasks .l { padding-left: 4px; } .doc p, .doc li { text-align: left; font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .wire.on, .cell.pop { animation: none; } }

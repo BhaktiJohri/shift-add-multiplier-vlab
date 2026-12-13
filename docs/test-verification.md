@@ -101,3 +101,19 @@ Driving the real Demo page (`demo.html`, not just the engine) with the same inpu
 A defect found in this stage: the result panel originally compared the product with M × (final Q),
 but Q holds the low half of the product at the end. It showed "✗ mismatch" for a correct product. It
 now uses the original multiplier; verified in the scenarios above.
+
+## Strict test pass on the redesigned lab (Demo, Practice, tools)
+
+Scripted in the browser against `demo.html`, `practice.html` and `validator-report.html`.
+
+| Check | Result |
+|---|---|
+| Demo: 160 runs (n = 4..8, 32 pairs each: 0×0, 0×max, max×0, max×max, 1×1, max×1, 1×max + 25 random), half by micro-step, half by Full cycle | Product, A,Q bits, last table row, 1+2n table rows, additions (= 1-bits of Q), shifts (= n), diagram registers and result text all correct. 0 failures |
+| Demo: Back, Reset, binary format, bit flip, automatic run at 4x, Random | Correct. Bit flip blocked once running |
+| Demo: input errors (non-binary, empty, negative, 3.5, 16 at n = 4) | Each gives a specific message |
+| Practice: four tasks, a deliberate wrong move in each | Wrong moves rejected, counted (1 each); correct sequences ended with the right A,Q; empty / non-numeric answer refused; wrong answer reported incorrect; attempts logged |
+| Validation Tool, Run | 87 296 pairs, 0 mismatches (n = 4..8) |
+| Quiz (posttest) | 5/5 when all correct |
+| Phone width 375 px | No horizontal overflow after fix |
+
+Defects found and fixed during this pass: (1) Validation Tool reported every pair as failed (it read the wrong field of the `run()` result); (2) Practice wrong-answer message printed the true value as both result and expectation; (3) header overflowed a 375 px screen by 7 px.

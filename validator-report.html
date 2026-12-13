@@ -27,7 +27,7 @@
       var max = 1 << n, cnt = 0, bp = 0, ba = 0, bs = 0;
       for (var M = 0; M < max; M++) for (var Q = 0; Q < max; Q++) {
         var s = E.run(n, M, Q); cnt++;
-        if (E.product(s) !== M * Q) bp++;
+        if (s.product !== M * Q || !s.correct) bp++;
         if (s.adds !== E.popcount(Q)) ba++;
         if (s.shifts !== n) bs++;
       }
