@@ -4,7 +4,7 @@ An interactive, register-level simulator of the **sequential shift-and-add algor
 
 Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand), carry flip-flop **C** and a down counter **SC**, for word lengths **n = 4 to 8** bits. Every step shows the action taken (add M or skip, then shift right) and the contents of C, A, Q; the lab counts additions and shifts and finishes with the 2n-bit product, checked against ordinary multiplication.
 
-**Live demo:** _add the Vercel URL here after deployment_
+**Live demo:** https://shift-add-multiplier-vlab.vercel.app/
 
 ## Run it locally
 
