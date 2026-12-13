@@ -61,6 +61,13 @@
   </div>
 
   <section class="box" style="margin-top:16px">
+    <h3>The same multiplication, row by row</h3>
+    <p class="hint-line">Each cycle writes one row of ordinary long multiplication: a copy of M (shifted left) when Q₀ = 1, or zeros when Q₀ = 0. The machine never shifts M. It shifts the running total right instead, so the weights come out the same.</p>
+    <div id="paper"></div>
+    <p class="inv" id="inv" aria-live="polite"></p>
+  </section>
+
+  <section class="box" style="margin-top:16px">
     <h3>Cycle-by-cycle table</h3>
     <div class="tracewrap">
       <table class="trace" id="trace">

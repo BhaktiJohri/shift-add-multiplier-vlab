@@ -1,4 +1,4 @@
-# Test verification — hand-calculated values vs. simulator
+# Test verification: hand-calculated values vs. simulator
 
 All values in the "Hand calculation" tables were worked out on paper from the algorithm
 (A ← 0, C ← 0, SC ← n; if Q₀ = 1 then C,A ← A + M; shift right C,A,Q; SC ← SC − 1) and typed into
@@ -8,7 +8,7 @@ row. Result: **67 checks, 0 failures** (`node tests/test-cases.js`, or open `tes
 Notation: after each micro-operation the row shows C, A, Q, SC. "add" rows show the state after
 the addition; "shift" rows show the state after the shift.
 
-## Test case 1 — n = 4, M = 1101 (13), Q = 1011 (11); expected 13 × 11 = 143
+## Test case 1: n = 4, M = 1101 (13), Q = 1011 (11); expected 13 × 11 = 143
 
 | Cycle | Q₀ | Operation | C | A | Q | SC |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ the addition; "shift" rows show the state after the shift.
 
 A,Q = 1000 1111 = 128 + 8 + 4 + 2 + 1 = **143** ✓. Additions 3 (= ones in 1011), shifts 4 (= n).
 
-## Test case 2 — n = 4, M = 1111 (15), Q = 1111 (15); expected 225
+## Test case 2: n = 4, M = 1111 (15), Q = 1111 (15); expected 225
 
 | Cycle | Q₀ | Operation | C | A | Q | SC |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ A,Q = 1000 1111 = 128 + 8 + 4 + 2 + 1 = **143** ✓. Additions 3 (= ones in 1011
 A,Q = 1110 0001 = 224 + 1 = **225** ✓. Additions 4, shifts 4. This case exercises the carry
 flip-flop in every cycle after the first.
 
-## Test case 3 — n = 8, M = 11001000 (200), Q = 10101101 (173); expected 34 600
+## Test case 3: n = 8, M = 11001000 (200), Q = 10101101 (173); expected 34 600
 
 Cross-check by partial products: 173 = 128 + 32 + 8 + 4 + 1, so 200 × 173 = 25 600 + 6 400 + 1 600 + 800 + 200 = 34 600.
 
@@ -67,11 +67,11 @@ Cross-check by partial products: 173 = 128 + 32 + 8 + 4 + 1, so 200 × 173 = 25 
 
 A,Q = 10000111 00101000 = 135 × 256 + 40 = 34 560 + 40 = **34 600** ✓. Additions 5, shifts 8.
 
-## Test case 4 — n = 5, M = 21, Q = 0; expected 0
+## Test case 4: n = 5, M = 21, Q = 0; expected 0
 
 Q₀ = 0 in every cycle, so all five cycles skip: 0 additions, 5 shifts, A,Q = 0000000000 ✓.
 
-## Test case 5 — n = 6, M = 1, Q = 63 (111111); expected 63
+## Test case 5: n = 6, M = 1, Q = 63 (111111); expected 63
 
 Q₀ = 1 in every cycle: 6 additions, 6 shifts. A,Q = 000000 111111 = 63 ✓.
 

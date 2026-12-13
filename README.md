@@ -1,4 +1,4 @@
-# Shift-and-Add Multiplier — Virtual Lab
+# Shift-and-Add Multiplier: Virtual Lab
 
 An interactive, register-level simulator of the **sequential shift-and-add algorithm for unsigned binary multiplication**, with theory, procedure, a pretest and a posttest (five self-check questions each).
 
@@ -10,9 +10,9 @@ Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand
 
 No build step and no dependencies: it is plain HTML, CSS and JavaScript.
 
-**Option 1 — open the file.** Double-click `index.html`. (Everything works from `file://`.)
+**Option 1: open the file.** Double-click `index.html`. (Everything works from `file://`.)
 
-**Option 2 — any static server**, for example:
+**Option 2: any static server**, for example:
 
 ```
 python -m http.server 8000      # then open http://localhost:8000
@@ -79,7 +79,7 @@ Every later push to the main branch redeploys automatically.
 
 ## How the simulator works
 
-`js/engine.js` implements the algorithm as a state machine. Each state is an immutable object (`M, Q, A, C, SC, cycle, phase, adds, shifts…`); `step()` performs one micro-operation (add-or-skip, or shift) and returns the next state. The UI keeps every state in a history array, which is what makes **Step back** and the cycle table possible.
+`js/engine.js` implements the algorithm as a state machine. Each state is an immutable object (`M, Q, A, C, SC, cycle, phase, adds, shifts…`); `step()` performs one micro-operation (add-or-skip, or shift) and returns the next state. The UI keeps every state in a history array, which is what makes **Back** and the cycle table possible.
 
 ```
 A ← 0; C ← 0; SC ← n

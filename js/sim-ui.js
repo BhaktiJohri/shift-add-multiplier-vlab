@@ -111,6 +111,30 @@
     el.body.innerHTML = rows;
   }
 
+  /* Paper view + invariant: after k finished cycles, (C,A)·2^k + (product bits already in Q) = M × (lowest k bits of the multiplier). */
+  function renderPaper(s) {
+    var n0 = s.n, Q0 = history[0].Q, M = s.M, k = s.shifts, w = 2 * n0, html = '';
+    var pad = function (str, left, right) { return new Array(left + 1).join(' ') + str + new Array(right + 1).join(' '); };
+    html += '<div class="prow head"><span class="lbl">M</span><span class="pb">' + pad(E.toBin(M, n0), n0, 0) + '</span></div>';
+    html += '<div class="prow head"><span class="lbl">Q</span><span class="pb">' + pad(E.toBin(Q0, n0), n0, 0) + '</span></div><div class="prow rule"></div>';
+    for (var i = 0; i < n0; i++) {
+      var bit = (Q0 >> i) & 1, st = i < k ? 'done' : (i === k && s.phase === 'shift' ? 'cur' : 'fut');
+      html += '<div class="prow ' + st + '"><span class="lbl">cycle ' + (i + 1) + ' · Q₀ = ' + bit + '</span><span class="pb">' +
+        pad(bit ? E.toBin(M, n0) : new Array(n0 + 1).join('0'), n0 - i, i) + '</span></div>';
+    }
+    var partial = M * (Q0 & (Math.pow(2, k) - 1));
+    html += '<div class="prow rule"></div><div class="prow total"><span class="lbl">' + (s.phase === 'done' ? 'sum = product' : 'rows so far') + '</span><span class="pb">' +
+      pad(E.toBin(s.phase === 'done' ? M * Q0 : partial, w), 0, 0) + '</span> <span class="dec">= ' + (s.phase === 'done' ? M * Q0 : partial) + '</span></div>';
+    $('paper').innerHTML = html;
+    var inv = $('inv');
+    if (s.phase === 'shift') { inv.innerHTML = 'Mid-cycle: M has been added; the shift comes next, then the check below will hold again.'; inv.className = 'inv'; return; }
+    var ca = s.C * Math.pow(2, n0) + s.A, low = k ? (s.Q >> (n0 - k)) : 0, lhs = ca * Math.pow(2, k) + low, rhs = partial;
+    inv.className = 'inv ' + (lhs === rhs ? 'ok' : 'bad');
+    inv.innerHTML = k === 0 ? '<b>Check:</b> nothing done yet, so C,A = 0 and the rows so far add up to 0.'
+      : '<b>Check after ' + k + ' cycle' + (k > 1 ? 's' : '') + ':</b> <span class="mono">(C,A) × 2<sup>' + k + '</sup> + product bits in Q = ' + ca + ' × ' + Math.pow(2, k) + ' + ' + low + ' = ' + lhs +
+        '</span> equals <span class="mono">M × (lowest ' + k + ' bit' + (k > 1 ? 's' : '') + ' of Q) = ' + M + ' × ' + (Q0 & (Math.pow(2, k) - 1)) + ' = ' + rhs + '</span> ' + (lhs === rhs ? '✓' : '✗');
+  }
+
   function render(fresh) {
     var s = cur(), prev = history.length > 1 ? history[history.length - 2] : null;
     dp.update(s, fresh ? null : prev);
@@ -119,7 +143,7 @@
     el.adds.textContent = s.adds; el.shifts.textContent = s.shifts;
     el.step.textContent = (history.length - 1) + '/' + (2 * s.n);
     el.prog.style.width = ((history.length - 1) / (2 * s.n) * 100) + '%';
-    renderTable();
+    renderTable(); renderPaper(s);
     var done = s.phase === 'done';
     el.micro.disabled = el.cyc.disabled = done;
     el.back.disabled = el.reset.disabled = el.csv.disabled = history.length <= 1;

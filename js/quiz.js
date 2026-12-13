@@ -56,8 +56,8 @@
 
   root.innerHTML =
     '<div class="qprog"><span id="answered">0 of ' + data.length + ' answered</span><span class="bar"><i id="qbar"></i></span></div>' + cards +
-    '<div class="quiz-actions"><button class="btn primary lg" id="submit" type="button">Check answers</button>' +
-    '<button class="btn" id="retry" type="button" hidden>Try again</button><span class="score" id="score" role="status"></span></div>';
+    '<div class="quiz-actions"><button class="pill-btn" id="submit" type="button">Check answers</button>' +
+    '<button class="pill-btn alt" id="retry" type="button" hidden>Try again</button><span class="score" id="score" role="status"></span></div>';
 
   var submit = document.getElementById('submit'), retry = document.getElementById('retry');
   var score = document.getElementById('score'), answered = document.getElementById('answered'), bar = document.getElementById('qbar');

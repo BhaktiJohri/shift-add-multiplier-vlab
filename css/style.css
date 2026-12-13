@@ -120,6 +120,20 @@ pre.algo { background: #1c2430; color: #e2e8f0; padding: 14px 18px; border-radiu
 .note { border-left: 5px solid var(--pill); background: #eef7fc; padding: 10px 16px; margin: 16px 0; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0; font: 600 15px var(--nav-f); }
 
+/* ---- paper view ---- */
+.hint-line { margin: 0 0 10px; font-size: 15.5px; }
+#paper { overflow-x: auto; background: #f7f9fb; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.prow { display: flex; align-items: baseline; gap: 14px; font: 15.5px/1.7 var(--mono); white-space: pre; }
+.prow .lbl { width: 170px; flex: none; font-family: var(--nav-f); font-size: 13.5px; color: var(--muted); }
+.prow .pb { letter-spacing: .12em; }
+.prow .dec { font-weight: 700; color: var(--nav); }
+.prow.rule { border-top: 2px solid #94a3b8; height: 0; margin: 4px 0; width: calc(170px + 14px + 2ch * 8 * 1.4); max-width: 100%; }
+.prow.fut { opacity: .28; } .prow.cur { background: #fff7ed; outline: 2px solid #fdba74; border-radius: 6px; }
+.prow.done .pb { color: #0f172a; } .prow.total { font-weight: 700; }
+.prow.total .pb { color: var(--ok); }
+.inv { margin: 10px 0 0; padding: 8px 12px; border-left: 5px solid var(--pill); background: #eef7fc; font-size: 15.5px; }
+.inv.ok { border-color: var(--ok); background: var(--ok-soft); } .inv.bad { border-color: var(--bad); background: var(--bad-soft); }
+
 /* ---- quizzes ---- */
 .qcard { border: 3px solid var(--green); border-radius: 14px; padding: 12px 18px 14px; margin: 16px 0; min-width: 0; background: #fff; }
 .qcard legend { float: left; width: 100%; padding: 0; margin: 0 0 10px; font-weight: 700; font-size: 18px; } .qcard legend + * { clear: both; }
@@ -131,7 +145,8 @@ pre.algo { background: #1c2430; color: #e2e8f0; padding: 14px 18px; border-radiu
 .qcard.right { border-color: var(--ok); } .qcard.wrong { border-color: var(--bad); }
 .qcard.right .opt.picked, .qcard.wrong .opt.answer { background: var(--ok-soft); border-color: var(--ok); } .qcard.wrong .opt.picked { background: var(--bad-soft); border-color: var(--bad); }
 .qcard .why { display: none; margin: 8px 2px 0; font-size: 16px; color: #333; } .qcard.checked .why { display: block; }
-.qprog { color: var(--muted); font: 600 15px var(--nav-f); margin: 8px 0; }
+.qprog { color: var(--muted); font: 600 15px var(--nav-f); margin: 8px 0; display: flex; align-items: center; gap: 12px; }
+.qprog .bar { flex: 1; max-width: 240px; height: 6px; background: #d9dde2; border-radius: 9px; overflow: hidden; } .qprog .bar i { display: block; height: 100%; width: 0; background: var(--pill); transition: width .25s; }
 .quiz-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } .score { font: 800 24px var(--body); }
 details.ans { margin: 8px 0 18px; } details.ans summary { cursor: pointer; color: var(--pill); font-weight: 700; } details.ans div { padding: 8px 0 0 4px; font-size: 17px; }
 .refs li { margin: 10px 0; }

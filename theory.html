@@ -13,7 +13,7 @@
   <div class="page-title">Theory</div>
   <div class="doc">
 
-    <h3>Binary multiplication on paper</h3>
+    <h3>Long multiplication in binary</h3>
     <p>Each multiplier bit is either 0 (write a row of zeros) or 1 (write a copy of the multiplicand). Every row moves one place to the left, then all rows are added.</p>
     <div class="paper">      1101   M = 13
     × 1011   Q = 11
@@ -33,7 +33,7 @@
         <tr><td><span class="dot q"></span><b>Q</b></td><td>n bits</td><td>Multiplier. Shifts right every cycle, so Q₀ is always the bit in use. The low half of the product fills in from the left.</td></tr>
         <tr><td><span class="dot a"></span><b>A</b></td><td>n bits</td><td>Accumulator (partial product). Starts at 0 and ends holding the high half of the product.</td></tr>
         <tr><td><span class="dot c"></span><b>C</b></td><td>1 bit</td><td>Carry flip-flop. Keeps the carry-out when A + M overflows n bits.</td></tr>
-        <tr><td><span class="dot sc"></span><b>SC</b></td><td>⌈log₂(n+1)⌉ bits</td><td>Down counter. Starts at n and drops by one per cycle; the machine stops at 0.</td></tr>
+        <tr><td><span class="dot sc"></span><b>SC</b></td><td>4 bits here</td><td>Down counter. Starts at n and drops by one per cycle; the machine stops at 0. Four bits can hold any n up to 15, so the diagram always shows four.</td></tr>
       </tbody>
     </table>
     <p>The product is the 2n-bit string <b>A,Q</b>.</p>

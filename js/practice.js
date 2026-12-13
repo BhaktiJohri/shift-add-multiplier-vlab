@@ -39,7 +39,7 @@
 
   function add() {
     var prev = s;
-    if (s.phase === 'shift') { mistake('M was already handled in this cycle. Now shift.'); return; }
+    if (s.phase === 'shift') { mistake('M has already been added in this cycle. Press SHIFT.'); return; }
     if ((s.Q & 1) === 0) { mistake('Q₀ = 0, so there is nothing to add. Press SHIFT.'); return; }
     s = E.step(s); steps++; say('ADD correct: Q₀ = 1, C,A ← A + M.', 'ok'); render(prev);
   }
