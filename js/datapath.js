@@ -146,11 +146,16 @@
 
     function update(s, prev) {
       var fresh = !prev;
+      var sliding = !fresh && s.action === 'shift';
       paint(C.M, s.M, n, prev && prev.M, !fresh);
-      paint(C.A, s.A, n, prev && prev.A, !fresh);
-      paint(C.Q, s.Q, n, prev && prev.Q, !fresh);
-      paint(C.C, s.C, 1, prev && prev.C, !fresh);
+      paint(C.A, s.A, n, prev && prev.A, !fresh && !sliding);
+      paint(C.Q, s.Q, n, prev && prev.Q, !fresh && !sliding);
+      paint(C.C, s.C, 1, prev && prev.C, !fresh && !sliding);
       paint(C.SC, s.SC, 4, prev && prev.SC, !fresh);
+      [].concat(C.C, C.A, C.Q).forEach(function (g) {          // a shift slides every bit one place right
+        g.classList.remove('slide');
+        if (sliding) { void g.getBBox(); g.classList.add('slide'); }
+      });
       ids['v-m'].textContent = '= ' + s.M;
       ids['v-a'].textContent = '= ' + s.A;
       ids['v-q'].textContent = '= ' + s.Q;

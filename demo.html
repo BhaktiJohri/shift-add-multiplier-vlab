@@ -61,6 +61,18 @@
   </div>
 
   <section class="box" style="margin-top:16px">
+    <h3>Clock and control signals</h3>
+    <p class="hint-line">One clock cycle is one add-or-skip followed by one shift. ADD goes high in the first half of a cycle only when Q₀ = 1. SHIFT goes high in the second half of every cycle. The shaded part has already run.</p>
+    <div id="timing"></div>
+  </section>
+
+  <section class="box" style="margin-top:16px">
+    <h3>Inside the adder</h3>
+    <p class="hint-line" id="adderNote"></p>
+    <div id="adderView"></div>
+  </section>
+
+  <section class="box" style="margin-top:16px">
     <h3>The same multiplication, row by row</h3>
     <p class="hint-line">Each cycle writes one row of ordinary long multiplication: a copy of M (shifted left) when Q₀ = 1, or zeros when Q₀ = 0. The machine never shifts M. It shifts the running total right instead, so the weights come out the same.</p>
     <div id="paper"></div>
@@ -81,6 +93,7 @@
 <script src="js/nav.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/datapath.js"></script>
+<script src="js/timing.js"></script>
 <script src="js/sim-ui.js"></script>
 </body>
 </html>

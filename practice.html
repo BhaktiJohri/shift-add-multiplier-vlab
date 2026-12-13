@@ -19,6 +19,7 @@
     <div class="in"><ol>
       <li>Look at Q₀, the right-most bit of Q.</li>
       <li>If Q₀ = 1, press <b>ADD M → A</b>, then <b>SHIFT →</b>. If Q₀ = 0, press <b>SHIFT →</b> only.</li>
+      <li>With <b>Predict the registers</b> ticked, type the new C, A and Q in binary and press <b>Check</b> before the diagram updates. <b>Hint</b> shows the working.</li>
       <li>Repeat until SC = 0. Then read A,Q, type the product in decimal and press <b>Submit</b>.</li>
     </ol></div>
   </details>
@@ -34,6 +35,15 @@
     <aside class="obs" aria-live="polite">
       <h3>Observations</h3>
       <div class="what" id="what"></div>
+      <label class="chk"><input type="checkbox" id="predictOn" checked> Predict the registers after each step</label>
+      <div id="predict" style="display:none">
+        <p id="ptext" style="margin:6px 0"></p>
+        <label class="pf">C <input id="pC" maxlength="1" autocomplete="off" inputmode="numeric"></label>
+        <label class="pf">A <input id="pA" autocomplete="off" inputmode="numeric"></label>
+        <label class="pf" id="qRow">Q <input id="pQ" autocomplete="off" inputmode="numeric"></label>
+        <div class="btnrow"><button class="pill-btn sm" id="pCheck" type="button">Check</button><button class="pill-btn sm alt" id="pHint" type="button">Hint</button></div>
+        <p class="err" id="perr" role="alert" style="text-align:left"></p>
+      </div>
       <ul class="log" id="log"></ul>
       <div id="answerBox" style="display:none">
         <label for="ans"><b>Product (decimal)</b></label>

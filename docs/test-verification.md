@@ -117,3 +117,15 @@ Scripted in the browser against `demo.html`, `practice.html` and `validator-repo
 | Phone width 375 px | No horizontal overflow after fix |
 
 Defects found and fixed during this pass: (1) Validation Tool reported every pair as failed (it read the wrong field of the `run()` result); (2) Practice wrong-answer message printed the true value as both result and expectation; (3) header overflowed a 375 px screen by 7 px.
+
+## Second strict pass: timing diagram, adder view, slide animation, predict mode
+
+| Check | Result |
+|---|---|
+| Demo, 160 runs again (n = 4..8) with the new panels | 0 failures; row-by-row sum equals M × Q; timing diagram has 4 signal rows and no cursor at the end; adder view present whenever Q ≠ 0 |
+| Row-by-row check ((C,A)·2^k + product bits in Q = M × lowest k bits of Q) | Held in all 1 800 sampled steps |
+| Adder view: bit-by-bit sum + carry-out vs A + M | 311 additions checked (n = 4..8), 0 mismatches |
+| Shift animation class | Applied to the C, A and Q cells after a SHIFT, not after an ADD |
+| Practice with Predict on: tasks 13×11 (wrong op, wrong prediction, hint), 9×6, 25×19 with Predict off, a random task | Operation buttons locked while a prediction is pending; bad format and wrong values rejected; hint shown; all runs ended with the correct A,Q and accepted product; attempts logged with mistakes and hints |
+| Phone width 375 px, Demo and Practice | No horizontal overflow |
+| Console errors | None |

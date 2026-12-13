@@ -135,6 +135,33 @@
         '</span> equals <span class="mono">M × (lowest ' + k + ' bit' + (k > 1 ? 's' : '') + ' of Q) = ' + M + ' × ' + (Q0 & (Math.pow(2, k) - 1)) + ' = ' + rhs + '</span> ' + (lhs === rhs ? '✓' : '✗');
   }
 
+  /* Bit-by-bit view of the most recent addition: carry rippling from bit 0 up to the carry-out that goes to C. */
+  function renderAdder() {
+    var n0 = history[0].n, idx = -1, i;
+    for (i = history.length - 1; i > 0; i--) { if (history[i].action === 'add') { idx = i; break; } }
+    var note = $('adderNote'), view = $('adderView');
+    if (idx < 0) {
+      note.textContent = 'The adder has not been used yet. When Q₀ = 1, A + M is worked out here one bit at a time, starting at bit 0.';
+      view.innerHTML = ''; view.style.display = 'none'; return;
+    }
+    view.style.display = '';
+    var s = history[idx], before = history[idx - 1], a = before.A, m = s.M, carry = 0, ci = [], sm = [], b;
+    for (b = 0; b < n0; b++) {
+      var x = (a >> b) & 1, y = (m >> b) & 1;
+      ci[b] = carry; sm[b] = x ^ y ^ carry; carry = (x & y) | (carry & (x ^ y));
+    }
+    var cells = function (fn) { var t = ''; for (var j = n0 - 1; j >= 0; j--) t += fn(j) + '  '; return t; };
+    var live = idx === history.length - 1;
+    note.innerHTML = (live ? 'Cycle ' + s.cycle + ': ' : 'Last addition (cycle ' + s.cycle + '): ') + 'each column adds A, M and the carry coming in from the right. The carry out of the top column does not fit in A, so it is stored in <b>C</b>.';
+    var head = '<div class="adr"><span class="lbl">bit</span><span class="cb">C  ' + cells(function (j) { return j; }) + '</span></div>';
+    var rowCarry = '<div class="adr"><span class="lbl">carry in</span><span class="cb carry">   ' + cells(function (j) { return ci[j]; }) + '</span></div>';
+    var rowA = '<div class="adr"><span class="lbl">A</span><span class="cb">   ' + cells(function (j) { return (a >> j) & 1; }) + '</span></div>';
+    var rowM = '<div class="adr"><span class="lbl">+ M</span><span class="cb">   ' + cells(function (j) { return (m >> j) & 1; }) + '</span></div>';
+    var rowS = '<div class="adr sum"><span class="lbl">sum</span><span class="cb"><span class="cout">' + carry + '</span>  <span class="sa">' + cells(function (j) { return sm[j]; }) + '</span></span></div>';
+    view.innerHTML = head + rowCarry + rowA + rowM + '<div class="adr rule"></div>' + rowS;
+    view.setAttribute('data-sum', (carry * Math.pow(2, n0) + sm.reduce(function (acc, v, j) { return acc + v * Math.pow(2, j); }, 0)));
+  }
+
   function render(fresh) {
     var s = cur(), prev = history.length > 1 ? history[history.length - 2] : null;
     dp.update(s, fresh ? null : prev);
@@ -143,7 +170,8 @@
     el.adds.textContent = s.adds; el.shifts.textContent = s.shifts;
     el.step.textContent = (history.length - 1) + '/' + (2 * s.n);
     el.prog.style.width = ((history.length - 1) / (2 * s.n) * 100) + '%';
-    renderTable(); renderPaper(s);
+    renderTable(); renderPaper(s); renderAdder();
+    Timing.render($('timing'), s.n, s.M, history[0].Q, history.length - 1);
     var done = s.phase === 'done';
     el.micro.disabled = el.cyc.disabled = done;
     el.back.disabled = el.reset.disabled = el.csv.disabled = history.length <= 1;

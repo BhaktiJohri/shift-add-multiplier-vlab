@@ -41,7 +41,7 @@ Expected last line: `Summary: 67 passed, 0 failed`. The same tests run in the br
 | `procedure.html` | How to use the simulator, suggested experiments |
 | `objective.html` | Learning objectives |
 | `demo.html` | Guided simulator: hardware diagram, Start/Step/Back, observations, trace table |
-| `practice.html` | Learner picks ADD / SHIFT at each step; wrong choices are rejected and explained; final product is validated |
+| `practice.html` | Learner picks ADD / SHIFT, then predicts the new C, A, Q; wrong answers are explained; hints; random tasks; final product is validated |
 | `posttest.html` | 5-question posttest with explanations |
 | `assignment.html` | Assignment questions with answers |
 | `references.html`, `contributors.html`, `feedback.html` | Supporting pages |

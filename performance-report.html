@@ -14,7 +14,7 @@
   <div class="doc">
 
     <p>Your Practice attempts, stored in this browser only.</p>
-    <table class="tbl" id="perf"><thead><tr><th>#</th><th>Task</th><th>Steps</th><th>Mistakes</th><th>Your answer</th><th>Expected</th><th>Result</th></tr></thead><tbody></tbody></table>
+    <table class="tbl" id="perf"><thead><tr><th>#</th><th>Task</th><th>Steps</th><th>Mistakes</th><th>Hints</th><th>Your answer</th><th>Expected</th><th>Result</th></tr></thead><tbody></tbody></table>
     <p id="pmsg"></p>
     <button class="pill-btn alt" id="pclear" type="button">Clear history</button>
   </div>
@@ -25,7 +25,7 @@
     var body = document.querySelector('#perf tbody'), log = [];
     try { log = JSON.parse(localStorage.getItem('sam-perf') || '[]'); } catch (e) {}
     body.innerHTML = log.map(function (r, i) {
-      return '<tr><td class="mono">' + (i + 1) + '</td><td>' + r.task + '</td><td class="mono">' + r.steps + '</td><td class="mono">' + r.mistakes + '</td><td class="mono">' + r.answer + '</td><td class="mono">' + r.expected + '</td><td><b style="color:' + (r.ok ? '#15803d' : '#b91c1c') + '">' + (r.ok ? 'Correct' : 'Incorrect') + '</b></td></tr>';
+      return '<tr><td class="mono">' + (i + 1) + '</td><td>' + r.task + '</td><td class="mono">' + r.steps + '</td><td class="mono">' + r.mistakes + '</td><td class="mono">' + (r.hints || 0) + '</td><td class="mono">' + r.answer + '</td><td class="mono">' + r.expected + '</td><td><b style="color:' + (r.ok ? '#15803d' : '#b91c1c') + '">' + (r.ok ? 'Correct' : 'Incorrect') + '</b></td></tr>';
     }).join('');
     var ok = log.filter(function (r) { return r.ok; }).length;
     document.getElementById('pmsg').textContent = log.length ? ok + ' of ' + log.length + ' attempts correct.' : 'No attempts yet. Submit an answer in Practice to see it here.';

@@ -18,6 +18,7 @@
       <li>Open <b>Demo</b>. Pick a task tab, or choose the word length <b>n</b> (4 to 8), type <b>M</b> and <b>Q</b> (decimal or binary) and press <b>Load</b>. You may also click a bit of M or Q in the diagram to flip it before starting.</li>
       <li>Press <b>Start</b> to run automatically (change the speed first if you wish), or press <b>Step</b> to perform one micro-operation: first the add-or-skip decision, then the shift. <b>Full cycle</b> does both; <b>Back</b> undoes a step; <b>Reset</b> returns to the loaded values.</li>
       <li>Read the <b>Observations</b> panel after every step. Orange wires show data that just moved; blue dotted wires show what moves next; the yellow Q₀ cell is the deciding bit.</li>
+      <li>Below the diagram, the <b>Clock and control signals</b> panel shows ADD and SHIFT against the clock, <b>Inside the adder</b> shows the carry moving bit by bit, and <b>row by row</b> matches each cycle to a row of long multiplication.</li>
       <li>When SC reaches 0 the product A,Q is shown and compared with M × Q.</li>
     </ol>
     <h3>Practice</h3>
@@ -25,11 +26,12 @@
       <li>Open <b>Practice</b> and choose a task. The diagram shows the registers but no hints.</li>
       <li>Look at the multiplier bit Q₀. Press <b>ADD M → A</b> if it is 1, then press <b>SHIFT →</b>. If Q₀ is 0, press <b>SHIFT →</b> only.</li>
       <li>A wrong choice is not applied; the log explains the mistake and counts it.</li>
+      <li>With <b>Predict the registers</b> ticked, type the new C, A and Q in binary and press <b>Check</b>. The diagram updates only when your values are right. <b>Hint</b> shows the working. <b>New random task</b> gives fresh numbers.</li>
       <li>After SC reaches 0, read A and Q, type the decimal product in the box and press <b>Submit</b>. The validator checks it against M × Q.</li>
     </ol>
     <h3>Tools</h3>
     <ul>
-      <li><b>Performance Tool</b> lists your Practice attempts: steps, mistakes and whether the product was correct.</li>
+      <li><b>Performance Tool</b> lists your Practice attempts: steps, mistakes, hints and whether the product was correct.</li>
       <li><b>Validation Tool</b> re-runs the simulator against M × Q for every pair of inputs, for n = 4 to 8.</li>
     </ul>
     <h3>Experiments to try</h3>
