@@ -92,3 +92,8 @@ product = A,Q   (2n bits)
 ```
 
 Additions = number of 1-bits in Q; shifts = n.
+
+## Contributors
+
+- Bhakti Johri ([BhaktiJohri](https://github.com/BhaktiJohri)): design and development
+- Apaar Rao ([apaarrao](https://github.com/apaarrao)): testing

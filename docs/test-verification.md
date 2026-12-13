@@ -1,5 +1,7 @@
 # Test verification: hand-calculated values vs. simulator
 
+**Tester:** Apaar Rao (GitHub: apaarrao)    **Developer:** Bhakti Johri (GitHub: BhaktiJohri)
+
 All values in the "Hand calculation" tables were worked out on paper from the algorithm
 (A ← 0, C ← 0, SC ← n; if Q₀ = 1 then C,A ← A + M; shift right C,A,Q; SC ← SC − 1) and typed into
 `tests/test-cases.js` as expected values. The program then ran the same inputs and compared every
