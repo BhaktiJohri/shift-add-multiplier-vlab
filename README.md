@@ -63,7 +63,7 @@ js/sim-ui.js     simulator page: inputs, controls, narration, trace table, CSV e
 js/quiz.js       pretest/posttest engine and question bank
 js/nav.js        shared header/navigation
 tests/           test-cases.js (Node + browser), tests.html
-docs/            test-verification.md, report
+docs/            test-verification.md
 vercel.json
 ```
 
