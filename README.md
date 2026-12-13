@@ -10,7 +10,7 @@ Registers modelled: **A** (accumulator), **Q** (multiplier), **M** (multiplicand
 
 No build step and no dependencies: it is plain HTML, CSS and JavaScript.
 
-**Option 1: open the file.** Double-click `index.html`. (Everything works from `file://`.)
+**Option 1: open the file.** First extract the whole zip (right-click, Extract All). Then double-click `index.html` in the extracted folder. Do not open a page from inside the zip: Windows copies only that one file, so the styles and scripts are missing. (Everything works from `file://` once extracted.)
 
 **Option 2: any static server**, for example:
 
