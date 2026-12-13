@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment – Shift-and-Add Multiplier Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="page-title">Assignment</div>
+  <div class="doc">
+
+    <h3>Questions</h3>
+    <ol>
+      <li>For n = 4, multiply M = 0110 by Q = 1101 by hand. Fill in a table with columns Cycle, Q₀, Operation, C, A, Q, SC. Check your table in the Demo.</li>
+      <li>Which Q (n = 8) needs the most additions? The fewest? How many shifts occur in each case?</li>
+      <li>Show that 2n bits are always enough for the product of two n-bit unsigned numbers.</li>
+      <li>Why can C become 1 after an addition, but never remain 1 after the following shift?</li>
+      <li>The counter SC has 4 bits. What is the largest n it supports?</li>
+    </ol>
+    <details class="ans"><summary>Show answers</summary><div>
+      <p>1. 6 × 13 = 78 = 0100 1110; three additions (Q = 1101 has three 1-bits), four shifts. The product A,Q = 01001110.</p>
+      <p>2. Q = 11111111 needs 8 additions; Q = 0 needs none. Shifts are always 8.</p>
+      <p>3. (2ⁿ − 1)² = 2²ⁿ − 2ⁿ⁺¹ + 1 &lt; 2²ⁿ.</p>
+      <p>4. A + M is at most 2ⁿ⁺¹ − 2, so C holds the carry; the shift moves C into A and writes 0 into C.</p>
+      <p>5. n = 15 (SC must hold the value n).</p></div></details>
+  </div>
+</main>
+<script src="js/nav.js"></script>
+</body>
+</html>

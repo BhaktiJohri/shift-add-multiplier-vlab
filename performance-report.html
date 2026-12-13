@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Tool – Shift-and-Add Multiplier Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="page-title">Performance Tool</div>
+  <div class="doc">
+
+    <p>Your Practice attempts, stored in this browser only.</p>
+    <table class="tbl" id="perf"><thead><tr><th>#</th><th>Task</th><th>Steps</th><th>Mistakes</th><th>Your answer</th><th>Expected</th><th>Result</th></tr></thead><tbody></tbody></table>
+    <p id="pmsg"></p>
+    <button class="pill-btn alt" id="pclear" type="button">Clear history</button>
+  </div>
+</main>
+<script src="js/nav.js"></script>
+<script>
+  (function () {
+    var body = document.querySelector('#perf tbody'), log = [];
+    try { log = JSON.parse(localStorage.getItem('sam-perf') || '[]'); } catch (e) {}
+    body.innerHTML = log.map(function (r, i) {
+      return '<tr><td class="mono">' + (i + 1) + '</td><td>' + r.task + '</td><td class="mono">' + r.steps + '</td><td class="mono">' + r.mistakes + '</td><td class="mono">' + r.answer + '</td><td class="mono">' + r.expected + '</td><td><b style="color:' + (r.ok ? '#15803d' : '#b91c1c') + '">' + (r.ok ? 'Correct' : 'Incorrect') + '</b></td></tr>';
+    }).join('');
+    var ok = log.filter(function (r) { return r.ok; }).length;
+    document.getElementById('pmsg').textContent = log.length ? ok + ' of ' + log.length + ' attempts correct.' : 'No attempts yet. Submit an answer in Practice to see it here.';
+    document.getElementById('pclear').addEventListener('click', function () { try { localStorage.removeItem('sam-perf'); } catch (e) {} location.reload(); });
+  })();
+</script>
+</body>
+</html>

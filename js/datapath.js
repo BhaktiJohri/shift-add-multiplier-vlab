@@ -166,18 +166,21 @@
       if (s.action === 'add') { on.m = on.a = on.sum = on.add = true; if (s.C) on.car = true; }
       if (s.action === 'skip') on.q0 = true;
       if (s.action === 'shift') { on.shf = on.dec = true; }
-      if (s.phase === 'add') next.q0 = true;
-      if (s.phase === 'shift') { if (s.action === 'skip') next.shf = next.dec = true; else if (s.action === 'add') next.shf = next.dec = true; }
+      if (!opts.practice) {                       // practice mode hides the "what comes next" hints
+        if (s.phase === 'add') next.q0 = true;
+        if (s.phase === 'shift') next.shf = next.dec = true;
+      }
       Object.keys(wires).forEach(function (k) { setWire(wires[k], on[k] ? 'on' : (next[k] ? 'next' : null)); });
       bracket.classList.toggle('on', s.action === 'shift');
-      bracket.classList.toggle('next', s.phase === 'shift');
-      bracketT.classList.toggle('on', s.action === 'shift' || s.phase === 'shift');
+      bracket.classList.toggle('next', !opts.practice && s.phase === 'shift');
+      bracketT.classList.toggle('on', s.action === 'shift' || (!opts.practice && s.phase === 'shift'));
       adder.classList.toggle('on', s.action === 'add');
 
       var label, mode;
       if (s.phase === 'done') { label = 'DONE · product in A,Q'; mode = 'done'; }
       else if (s.phase === 'add') { mode = (s.Q & 1) ? 'add' : 'skip'; label = 'Next: ' + (mode === 'add' ? 'ADD M to A' : 'SKIP (no add)'); }
       else { mode = 'shift'; label = 'Next: SHIFT right'; }
+      if (opts.practice && s.phase !== 'done') { label = 'Your move'; mode = 'idle'; ids['c-q0'].textContent = '?'; }
       nextTxt.textContent = label;
       pill.setAttribute('class', 'pill ' + mode);
     }

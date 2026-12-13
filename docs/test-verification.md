@@ -85,7 +85,7 @@ Q₀ = 1 in every cycle: 6 additions, 6 shifts. A,Q = 000000 111111 = 63 ✓.
 
 ## Browser (end-to-end) checks
 
-Driving the real simulation page (not just the engine) with the same inputs:
+Driving the real Demo page (`demo.html`, not just the engine) with the same inputs. Practice (`practice.html`) was checked with 13 × 11: pressing SHIFT while Q₀ = 1 was rejected with an explanation and counted as a mistake; the correct ADD/SHIFT sequence ended with SC = 0, A,Q = 1000 1111, and the submitted answer 143 was accepted (1 mistake recorded). The Validation Tool page re-runs every (M, Q) pair for n = 4..8.
 
 | Scenario | Observed |
 |---|---|

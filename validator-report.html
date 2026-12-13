@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation Tool – Shift-and-Add Multiplier Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="page-title">Validation Tool</div>
+  <div class="doc">
+
+    <p>Runs the simulator for <b>every</b> pair (M, Q) and compares A,Q with M × Q. Press Run to start.</p>
+    <p><button class="pill-btn" id="vrun" type="button">Run validation</button></p>
+    <table class="tbl" id="val"><thead><tr><th>Bits n</th><th>Pairs tested</th><th>Product mismatches</th><th>Add-count mismatches</th><th>Shift-count mismatches</th><th>Result</th></tr></thead><tbody></tbody></table>
+  </div>
+</main>
+<script src="js/nav.js"></script>
+<script src="js/engine.js"></script>
+<script>
+  document.getElementById('vrun').addEventListener('click', function () {
+    var E = ShiftAdd, body = document.querySelector('#val tbody'), rows = '';
+    for (var n = E.MIN_N; n <= E.MAX_N; n++) {
+      var max = 1 << n, cnt = 0, bp = 0, ba = 0, bs = 0;
+      for (var M = 0; M < max; M++) for (var Q = 0; Q < max; Q++) {
+        var s = E.run(n, M, Q); cnt++;
+        if (E.product(s) !== M * Q) bp++;
+        if (s.adds !== E.popcount(Q)) ba++;
+        if (s.shifts !== n) bs++;
+      }
+      var ok = !(bp || ba || bs);
+      rows += '<tr><td class="mono">' + n + '</td><td class="mono">' + cnt + '</td><td class="mono">' + bp + '</td><td class="mono">' + ba + '</td><td class="mono">' + bs + '</td><td><b style="color:' + (ok ? '#15803d' : '#b91c1c') + '">' + (ok ? 'Pass' : 'Fail') + '</b></td></tr>';
+    }
+    body.innerHTML = rows;
+  });
+</script>
+</body>
+</html>

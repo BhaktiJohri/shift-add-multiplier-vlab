@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo – Shift-and-Add Multiplier Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-wide>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="tasks"><span class="l">Tasks</span>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Demo tasks"></div>
+  </div>
+
+  <details class="instr" open>
+    <summary>Instructions</summary>
+    <div class="in"><ol>
+      <li>Choose a task tab, or set your own <b>n</b>, <b>M</b> and <b>Q</b> and press <b>Load</b>. You can also click a bit of M or Q on the diagram to flip it.</li>
+      <li>Press <b>Start</b> to run automatically (pick a speed), or use <b>Step</b> to move one micro-operation at a time. <b>Back</b> undoes a step.</li>
+      <li>Watch the <b>Observations</b> panel and the cycle table. Orange wires show data that just moved; blue dotted wires show what moves next.</li>
+    </ol></div>
+  </details>
+
+  <div class="ctl-row">
+    <label class="fld">Bits n<select id="n"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <label class="fld">Multiplicand M<input id="M" value="13" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <label class="fld">Multiplier Q<input id="Q" value="11" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+    <label class="fld">Format<select id="fmt"><option value="dec">Decimal</option><option value="bin">Binary</option></select></label>
+    <button class="pill-btn" id="load" type="button">Load</button>
+    <button class="pill-btn alt" id="rand" type="button">Random</button>
+    <span class="sep"></span>
+    <label class="fld">Speed<select id="speed"><option value="1600">0.5x</option><option value="900" selected>1x</option><option value="450">2x</option><option value="200">4x</option></select></label>
+    <button class="pill-btn" id="run" type="button">Start</button>
+    <button class="pill-btn" id="micro" type="button">Step</button>
+    <button class="pill-btn alt" id="cycle" type="button" title="Add/skip and shift together">Full cycle</button>
+    <button class="pill-btn alt" id="back" type="button">Back</button>
+    <button class="pill-btn alt" id="reset" type="button">Reset</button>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+
+  <div class="work">
+    <div class="canvas" id="stage"></div>
+    <aside class="obs" aria-live="polite">
+      <h3>Observations</h3>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="what" id="what">Load values to begin.</div>
+      <div class="stats">
+        <div class="stat"><b id="sAdds">0</b><span>ADDITIONS</span></div>
+        <div class="stat"><b id="sShifts">0</b><span>SHIFTS</span></div>
+        <div class="stat"><b id="sStep">0/0</b><span>STEP</span></div>
+      </div>
+      <div class="result" id="result">
+        <div><span class="verdict" id="verdict"></span></div>
+        <div class="prod"><span class="pa" id="pA"></span> <span class="pq" id="pQ"></span> = <span id="pDec"></span></div>
+        <div class="mono" id="check"></div>
+        <div id="insight" style="margin-top:4px"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="box" style="margin-top:16px">
+    <h3>Cycle-by-cycle table</h3>
+    <div class="tracewrap">
+      <table class="trace" id="trace">
+        <thead><tr><th>Cycle</th><th>Q₀</th><th>Operation</th><th><span class="dot c"></span>C</th><th><span class="dot a"></span>A</th><th><span class="dot q"></span>Q</th><th><span class="dot sc"></span>SC</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p style="margin:10px 0 0"><button class="pill-btn sm" id="csv" type="button" disabled>Download CSV</button></p>
+  </section>
+</main>
+<script src="js/nav.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/datapath.js"></script>
+<script src="js/sim-ui.js"></script>
+</body>
+</html>

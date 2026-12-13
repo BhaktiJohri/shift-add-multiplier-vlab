@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback – Shift-and-Add Multiplier Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="content">
+  <div class="page-title">Feedback</div>
+  <div class="doc">
+
+    <p>Found a bug, or something unclear? Tell us on the issue tracker.</p>
+    <p><a class="vl-pill" style="display:inline-block" href="https://github.com/BhaktiJohri/shift-add-multiplier-vlab/issues/new" target="_blank" rel="noopener">Report a Bug / Give Feedback</a></p>
+    <h3>Rate this lab</h3>
+    <div class="ctl-row" style="justify-content:flex-start"><select id="rate" aria-label="Rating"><option value="">Choose…</option><option>5 – Excellent</option><option>4 – Good</option><option>3 – Okay</option><option>2 – Poor</option><option>1 – Very poor</option></select>
+    <button class="pill-btn" id="rsave" type="button">Save rating</button></div>
+    <p id="rmsg" aria-live="polite"></p>
+  </div>
+</main>
+<script src="js/nav.js"></script>
+<script>
+  (function () {
+    var s = document.getElementById('rate'), m = document.getElementById('rmsg');
+    try { s.value = localStorage.getItem('sam-rating') || ''; } catch (e) {}
+    document.getElementById('rsave').addEventListener('click', function () {
+      if (!s.value) { m.textContent = 'Choose a rating first.'; return; }
+      try { localStorage.setItem('sam-rating', s.value); } catch (e) {}
+      m.textContent = 'Thanks! Your rating is saved in this browser.';
+    });
+  })();
+</script>
+</body>
+</html>

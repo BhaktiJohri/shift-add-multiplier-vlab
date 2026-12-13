@@ -39,15 +39,23 @@ Expected last line: `Summary: 67 passed, 0 failed`. The same tests run in the br
 | `theory.html` | Short theory, algorithm, worked example |
 | `pretest.html` | 5-question pretest with explanations |
 | `procedure.html` | How to use the simulator, suggested experiments |
-| `simulation.html` | The simulator: setup, hardware diagram, playback, result, trace table |
+| `objective.html` | Learning objectives |
+| `demo.html` | Guided simulator: hardware diagram, Start/Step/Back, observations, trace table |
+| `practice.html` | Learner picks ADD / SHIFT at each step; wrong choices are rejected and explained; final product is validated |
 | `posttest.html` | 5-question posttest with explanations |
-| `references.html` | References |
+| `assignment.html` | Assignment questions with answers |
+| `references.html`, `contributors.html`, `feedback.html` | Supporting pages |
+| `performance-report.html` | Tool: Practice attempts (steps, mistakes, result), kept in the browser |
+| `validator-report.html` | Tool: runs the simulator on every (M, Q) pair for n = 4..8 and compares with M × Q |
+
+The layout follows the open-source Virtual Labs experiment template (section menu, Tools row, orange header rule). This is an independent project, not an official Virtual Labs experiment.
 
 ## Project layout
 
 ```
-index.html theory.html pretest.html procedure.html
-simulation.html posttest.html references.html
+index.html theory.html objective.html procedure.html pretest.html
+demo.html practice.html posttest.html assignment.html references.html
+contributors.html feedback.html performance-report.html validator-report.html
 css/style.css
 js/engine.js     pure algorithm (no DOM): init, step, stepCycle, run, validate
 js/datapath.js   SVG hardware diagram (registers, adder, control unit, animated wires)
